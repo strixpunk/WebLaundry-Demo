@@ -835,9 +835,9 @@ try {
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
   camera.position.set(0, 0, 11);
 
-  const CW = 2.0, CH = 2.6, GAP = .35, COLS = 7, ROWS = 4;
+  const CW = 2.0, CH = 2.6, GAP = .35, COLS = 9, ROWS = 4;
   const PX = (CW + GAP) * COLS, PY = (CH + GAP) * ROWS;
-  const EMPTY = new Set([2, 8, 11, 14, 19, 23, 26]);
+  const EMPTY = new Set([2, 8, 11, 14, 19, 23, 26, 30, 33]);
   const ids = stage.dataset.photos.split(",");
   const geo = new THREE.PlaneGeometry(CW, CH, 20, 26);
 
