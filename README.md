@@ -40,5 +40,6 @@ Setiap kali index.html diganti, versi lama disimpan sebagai file di folder yang 
 - `index-rev8.html`: revisi 8 (garis pemisah harga dirapikan; sebelum optimasi performa)
 - `index-rev9.html`: revisi 9 (optimasi performa; di HP galeri hanya bisa digeser horizontal)
 - `index-rev10.html`: revisi 10 (galeri vertikal di HP; foto galeri masih resolusi rendah)
-- `index.html`: revisi 11 (terkini: foto galeri resolusi lebih tinggi). Rev 10 sebelumnya: galeri bisa digeser vertikal di HP; pita teks bawah = area untuk scroll halaman)
+- `index-rev11.html`: revisi 11 (foto galeri 640px tanpa antialias; terlihat pecah/bergerigi)
+- `index.html`: revisi 12 (terkini: galeri kembali resolusi standar 520px, antialias aktif, ketajaman maks 1,5x desktop / 1,25x HP)
 Untuk undo: salin isi `index-revN.html` ke `index.html` (atau minta Claude melakukannya). Aset video/foto lama tetap ada.

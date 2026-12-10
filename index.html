@@ -881,7 +881,7 @@ const canvas = document.getElementById("galCanvas");
 const reduceG = matchMedia("(prefers-reduced-motion: reduce)").matches;
 try {
   const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false, powerPreference:"default"});
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:"default"});
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
@@ -947,7 +947,7 @@ try {
     scene.add(mesh); tiles.push(mesh);
     if (!empty) {
       const id = ids[pi++ % ids.length];
-      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=640&q=75`, tex => {
+      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=520&q=65`, tex => {
         tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
         mat.uniforms.uTex.value = tex;
         mat.uniforms.uAsp.value = tex.image.width / tex.image.height;
@@ -959,7 +959,7 @@ try {
   let w = 1, h = 1, unit = .01;
   function resize(){
     w = stage.clientWidth; h = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep ~2.2 columns visible on phones, ~5 on desktop
