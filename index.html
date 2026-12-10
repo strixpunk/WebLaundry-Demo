@@ -75,8 +75,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-fallback{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-fallback b{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 6%,transparent 9%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(187,168,242,.45) 66%,rgba(143,211,200,.55) 72%,transparent 74%);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-30px,-40px,0)}}
-.hero-inner{position:relative;z-index:2;padding-top:140px;padding-bottom:clamp(36px,6vh,64px)}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,9.2vw,148px);line-height:.88;letter-spacing:-.035em;font-variation-settings:"wdth" 100;max-width:12ch;text-wrap:balance;animation:stretch 1.8s var(--ease) .15s both}
+.hero-inner{position:relative;z-index:2;padding-top:120px;padding-bottom:clamp(36px,6vh,64px)}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,min(7.6vw,13.2vh),132px);line-height:.88;letter-spacing:-.035em;font-variation-settings:"wdth" 100;max-width:13ch;text-wrap:balance;animation:stretch 1.8s var(--ease) .15s both}
 @keyframes stretch{from{font-variation-settings:"wdth" 50;opacity:0;transform:translateY(30px)}60%{opacity:1}to{font-variation-settings:"wdth" 100;transform:none}}
 .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(24px,4vh,44px);flex-wrap:wrap}
 .hero p.lede{max-width:34ch;font-size:clamp(17px,1.5vw,20px);color:var(--lagoon-2);animation:rise 1.2s var(--ease) .7s both}
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .band{position:relative;height:200vh;background:var(--mist)}
 .band-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .band-media{position:absolute;inset:0;clip-path:inset(var(--ci,14%) var(--cx,22%) round var(--cr,44px));will-change:clip-path}
-.band-media video{width:100%;height:100%;object-fit:cover;transform:scale(var(--vs,1.18))}
+.band-media video{width:100%;height:100%;object-fit:cover;transform:scale(var(--vs,1.08))}
 .band-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,58,63,.05) 30%,rgba(11,58,63,.65))}
 .band-copy{position:relative;z-index:2;align-self:end;width:100%;padding-bottom:clamp(40px,9vh,90px);color:var(--foam);opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 30px))}
 .band-copy h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.4vw,84px);line-height:.95;letter-spacing:-.03em;max-width:16ch;font-variation-settings:"wdth" 90}
@@ -125,7 +125,7 @@ section{position:relative}
 .calc::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;border-radius:50%;background:conic-gradient(from 120deg,var(--aqua),var(--lilac),var(--sun),var(--aqua));filter:blur(50px);opacity:.45;z-index:-1;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .calc h3{font-size:16px;font-weight:600;opacity:.8}
-.calc .svc{font-family:var(--display);font-size:clamp(26px,2.6vw,34px);font-weight:700;line-height:1.05;margin-top:6px;font-variation-settings:"wdth" 110}
+.calc .svc{font-family:var(--display);font-size:clamp(24px,2.3vw,32px);font-weight:700;line-height:1.05;margin-top:6px;font-variation-settings:"wdth" 96;text-wrap:balance}
 .stepper{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding:10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .stepper button{width:48px;height:48px;border-radius:50%;background:var(--foam);color:var(--lagoon);font-size:24px;font-weight:600;display:grid;place-items:center;transition:transform .25s var(--ease)}
 .stepper button:hover{transform:scale(1.07)}
@@ -429,7 +429,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       <div class="area-grid">
         <ul class="area-list reveal" id="areaList"></ul>
         <div class="area-photo reveal">
-          <img src="https://images.unsplash.com/photo-1539367628448-4bc5c9d171c8?auto=format&fit=crop&w=1200&q=70" alt="Aerial view of limestone cliffs above a turquoise sea" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1759661323897-f48700499b33?auto=format&fit=crop&w=1200&q=70" alt="A cliffside pool overlooking ocean waves" loading="lazy">
           <div class="chip">
             <p data-i18n="areas.chip">Outside these areas? Message us to check availability.</p>
             <a class="btn btn-wa" data-wa="area" href="#" target="_blank" rel="noopener" data-i18n="areas.cta">Check my area</a>
@@ -590,7 +590,7 @@ const state = { tier: SITE.tiers[0], kg: 4 };
 
 function tierName(tr){
   const label = tr.hrs === 2 ? t("tier.hyper") : tr.hrs === 3 ? t("tier.ultra") : t("tier.exp");
-  return label + " " + tr.hrs + (lang === "id" ? " jam" : "-hour");
+  return label + " " + tr.hrs + (lang === "id" ? "\u00a0jam" : "\u2011hour");
 }
 
 function renderTiers(){
@@ -672,7 +672,7 @@ function onScroll(y){
   bandMedia.style.setProperty("--ci", (14 * (1 - e)) + "%");
   bandMedia.style.setProperty("--cx", ((innerWidth < 700 ? 6 : 22) * (1 - e)) + "%");
   bandMedia.style.setProperty("--cr", (44 * (1 - e)) + "px");
-  bandMedia.style.setProperty("--vs", 1.18 - .18 * e);
+  bandMedia.style.setProperty("--vs", 1.08 - .08 * e);
   bandCopy.style.setProperty("--co", clamp01((p - .35) * 3));
 }
 
@@ -766,7 +766,7 @@ try {
   const small = innerWidth < 700;
   const layout = small
     ? [[1.6,1.9,0,1.25],[-1.2,2.9,-1,.55],[2.1,-0.2,-2,.7],[-1.9,0.6,-3,.45],[0.4,3.6,-2,.35],[2.6,3.4,-4,.6],[-0.6,-1.2,-5,.5]]
-    : [[3.4,0.9,0,1.75],[1.2,2.3,-1,.62],[5.6,2.6,-2,.85],[5.1,-1.6,-1.5,.55],[-0.6,3.0,-3,.42],[2.2,-1.8,-4,.95],[-4.9,2.8,-5,.7],[7.3,0.4,-5,.6],[0.2,0.2,-6,.35],[-2.6,-0.4,-6,.5],[4.0,3.9,-3,.3],[6.4,-2.9,-6,.75]];
+    : [[4.1,0.6,0,1.35],[1.6,2.4,-1,.55],[6.0,2.7,-2,.8],[5.1,-1.6,-1.5,.55],[-0.6,3.0,-3,.42],[2.2,-1.8,-4,.95],[-4.9,2.8,-5,.7],[7.3,0.4,-5,.6],[0.2,0.2,-6,.35],[-2.6,-0.4,-6,.5],[4.0,3.9,-3,.3],[6.4,-2.9,-6,.75]];
 
   const bubbles = layout.map(([x,y,z,s], i) => {
     const mat = new THREE.ShaderMaterial({
