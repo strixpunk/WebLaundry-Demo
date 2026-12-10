@@ -947,7 +947,7 @@ try {
     scene.add(mesh); tiles.push(mesh);
     if (!empty) {
       const id = ids[pi++ % ids.length];
-      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=380&q=60`, tex => {
+      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=640&q=75`, tex => {
         tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
         mat.uniforms.uTex.value = tex;
         mat.uniforms.uAsp.value = tex.image.width / tex.image.height;
@@ -959,7 +959,7 @@ try {
   let w = 1, h = 1, unit = .01;
   function resize(){
     w = stage.clientWidth; h = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep ~2.2 columns visible on phones, ~5 on desktop
