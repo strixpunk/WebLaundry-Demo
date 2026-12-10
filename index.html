@@ -46,8 +46,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn svg{width:20px;height:20px;flex:none}
 
 /* ---------- Nav ---------- */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
-.nav.scrolled{background:rgba(237,243,242,.78);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s}
+.nav.scrolled{background:rgba(237,243,242,.94);box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:20px;font-variation-settings:"wdth" 100;text-decoration:none;letter-spacing:-.01em}
 .brand i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--aqua),var(--lilac),var(--sun),var(--aqua));position:relative;flex:none}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gal-stage{position:relative;height:clamp(460px,78vh,760px);margin-inline:clamp(10px,2vw,28px);border-radius:clamp(26px,3.4vw,48px);overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,#F7FBFA 0%,#DDEBE8 100%);border:1.5px solid var(--line);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gal-stage.drag{cursor:grabbing}
 #galCanvas{position:absolute;inset:0;width:100%;height:100%}
-.gal-hud{position:absolute;z-index:2;pointer-events:none;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--lagoon);padding:10px 16px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;border:1px solid var(--line)}
+.gal-hud{position:absolute;z-index:2;pointer-events:none;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--lagoon);padding:10px 16px;background:rgba(255,255,255,.88);border-radius:999px;border:1px solid var(--line)}
 .gal-hud.tl{left:16px;top:16px}.gal-hud.tr{right:16px;top:16px}.gal-hud.bl{left:16px;bottom:78px}.gal-hud.br{right:16px;bottom:78px}
 .gal-hint{position:absolute;z-index:2;left:50%;top:16px;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;gap:10px;background:var(--lagoon);color:var(--foam);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:opacity .5s}
 .gal-hint i{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.6s ease-in-out infinite}
@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){.gal-head{grid-template-columns:1fr}.gal-hud.bl,.gal-hud.br{display:none}.gal-stage{height:clamp(440px,74vh,620px)}}
 
 /* ---------- Bali touches ---------- */
-.kamboja{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(11,58,63,.16))}
+.kamboja{position:absolute;z-index:1;pointer-events:none}
 .kamboja.k1{right:clamp(14px,9vw,160px);top:clamp(110px,24vh,210px);width:clamp(120px,19vw,290px);animation:kspin 46s linear infinite}
 .kamboja.k2{right:clamp(150px,30vw,520px);top:clamp(70px,13vh,130px);width:clamp(54px,7vw,104px);animation:kspin 30s linear infinite reverse;opacity:.9}
 @keyframes kspin{to{transform:rotate(360deg)}}
@@ -145,8 +145,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tier button{transform-origin:left center}
 .calc .svc.swap{animation:svcIn .5s var(--ease)}
 @keyframes svcIn{0%{transform:translateY(14px);opacity:0;filter:blur(4px)}100%{transform:none;opacity:1;filter:none}}
-.calc.flash::before{animation:spin 18s linear infinite,glow .8s ease-out}
-@keyframes glow{0%{opacity:.95;transform:scale(1.25)}100%{opacity:.45}}
+.calc.flash::before{animation:glow .8s ease-out}
+@keyframes glow{0%{opacity:1;transform:scale(1.25)}100%{opacity:.9;transform:none}}
 
 /* ---------- Section shell ---------- */
 section{position:relative}
@@ -175,8 +175,8 @@ section{position:relative}
 .tier[aria-current="true"] button{background:var(--mist)}
 .tier[aria-current="true"] .hrs{font-variation-settings:"wdth" 100}
 .calc{position:sticky;top:96px;background:var(--lagoon);color:var(--foam);border-radius:32px;padding:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate}
-.calc>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.28;mix-blend-mode:screen}
-.calc::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;border-radius:50%;background:conic-gradient(from 120deg,var(--aqua),var(--lilac),var(--sun),var(--aqua));filter:blur(50px);opacity:.45;z-index:-1;animation:spin 18s linear infinite}
+.calc>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.22}
+.calc::before{content:"";position:absolute;width:460px;height:460px;right:-170px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(187,168,242,.55) 0,rgba(143,211,200,.3) 38%,transparent 68%);opacity:.9;z-index:-1}
 @keyframes spin{to{transform:rotate(360deg)}}
 .calc h3{font-size:16px;font-weight:600;opacity:.8}
 .calc .svc{font-family:var(--display);font-size:clamp(24px,2.3vw,32px);font-weight:700;line-height:1.14;margin-top:6px;font-variation-settings:"wdth" 96;text-wrap:balance}
@@ -226,9 +226,8 @@ section{position:relative}
 .step{position:relative;border-radius:32px;overflow:hidden;min-height:clamp(380px,42vw,520px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,34px);isolation:isolate}
 .step img,.step video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
 .step:hover img,.step:hover video{transform:scale(1.05)}
-.step video{filter:saturate(1.1) contrast(1.04)}
 .step::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,58,63,0) 25%,rgba(11,58,63,.88) 85%)}
-.step .n{position:absolute;top:22px;left:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35)}
+.step .n{position:absolute;top:22px;left:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.4)}
 .step h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em;font-variation-settings:"wdth" 95}
 .step p{margin-top:10px;color:rgba(255,255,255,.85);max-width:34ch}
 .steps-cta{margin-top:clamp(32px,4vw,56px);display:flex;justify-content:center}
@@ -245,14 +244,14 @@ section{position:relative}
 .area-list li em{white-space:nowrap;font-style:normal;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;color:var(--lagoon-2)}
 .area-photo{position:relative;border-radius:32px;overflow:hidden;min-height:420px}
 .area-photo img,.area-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.area-photo .chip{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.area-photo .chip{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(255,255,255,.92);border-radius:22px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .area-photo .chip p{font-weight:600;max-width:30ch;line-height:1.4}
 .area-photo .chip .btn{padding:.7em 1.1em;font-size:15px}
 
 /* ---------- Final CTA ---------- */
 .final{background:var(--mist);padding-bottom:clamp(40px,6vw,72px)}
 .final-card{position:relative;border-radius:clamp(32px,4vw,56px);overflow:hidden;background:var(--lagoon);color:var(--foam);padding:clamp(40px,7vw,110px) clamp(24px,6vw,96px);isolation:isolate}
-.final-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.62;filter:contrast(1.08) saturate(1.15)}
+.final-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.62}
 .final-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(187,168,242,.35),transparent 60%),linear-gradient(90deg,rgba(11,58,63,.92) 22%,rgba(11,58,63,.25))}
 .final-card h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,112px);line-height:1.08;letter-spacing:-.02em;max-width:13ch;font-variation-settings:"wdth" 92}
 .final-card p{margin-top:20px;max-width:40ch;font-size:19px;opacity:.85}
@@ -779,7 +778,7 @@ function cssFallback(){
 try {
   const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
   camera.position.set(0, 0, 10);
@@ -816,7 +815,7 @@ try {
       gl_FragColor = vec4(col, clamp(a,0.0,1.0));
     }`;
 
-  const geo = new THREE.SphereGeometry(1, 64, 48);
+  const geo = new THREE.SphereGeometry(1, 40, 28);
   const seeds = new Float32Array(geo.attributes.position.count).fill(0);
   geo.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
 
@@ -882,7 +881,7 @@ const canvas = document.getElementById("galCanvas");
 const reduceG = matchMedia("(prefers-reduced-motion: reduce)").matches;
 try {
   const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false, powerPreference:"default"});
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
@@ -892,7 +891,7 @@ try {
   const PX = (CW + GAP) * COLS, PY = (CH + GAP) * ROWS;
   const EMPTY = new Set([]);
   const ids = stage.dataset.photos.split(",");
-  const geo = new THREE.PlaneGeometry(CW, CH, 20, 26);
+  const geo = new THREE.PlaneGeometry(CW, CH, 8, 10);
 
   const vert = `
     uniform float uCurve; varying vec2 vUv; varying float vDepth;
@@ -948,7 +947,7 @@ try {
     scene.add(mesh); tiles.push(mesh);
     if (!empty) {
       const id = ids[pi++ % ids.length];
-      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=520&q=65`, tex => {
+      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=380&q=60`, tex => {
         tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
         mat.uniforms.uTex.value = tex;
         mat.uniforms.uAsp.value = tex.image.width / tex.image.height;
@@ -960,7 +959,7 @@ try {
   let w = 1, h = 1, unit = .01;
   function resize(){
     w = stage.clientWidth; h = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep ~2.2 columns visible on phones, ~5 on desktop
@@ -993,7 +992,11 @@ try {
   let visible = true;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {rootMargin:"80px"}).observe(stage);
   let last = performance.now();
+  let lastRender = 0;
   function frame(now){
+    const idle = !dragging && Math.abs(vx) < .004 && Math.abs(vy) < .004;
+    if (idle && now - lastRender < 33) return; // idle drift at ~30fps
+    lastRender = now;
     const dt = Math.min(48, now - last) / 16.67; last = now;
     if (!dragging) {
       offX += vx * dt; offY += vy * dt;
