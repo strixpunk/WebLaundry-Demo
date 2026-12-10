@@ -33,5 +33,6 @@ Teks EN/ID ada di objek `I18N` tepat di bawahnya.
 Setiap kali index.html diganti, versi lama disimpan sebagai file di folder yang sama (supaya path assets tetap jalan):
 - `index-rev2.html`: revisi 2 (ada video band yang membesar saat scroll + Lenis)
 - `index-rev3.html`: revisi 3 (galeri grid melengkung, scroll normal, tanpa video band)
-- `index.html`: revisi 4 (terkini: nuansa Bali, teks premium, harga -5rb, animasi paket)
+- `index-rev4.html`: revisi 4 (nuansa Bali, teks premium, harga -5rb, animasi paket)
+- `index.html`: revisi 5 (terkini: tanpa kotak kosong di galeri, tombol Order mobile diberi border)
 Untuk undo: salin isi `index-revN.html` ke `index.html` (atau minta Claude melakukannya). Aset video/foto lama tetap ada.
