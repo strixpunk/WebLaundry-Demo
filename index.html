@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[Brand Anda] — Express Laundry, Pickup &amp; Delivery</title>
-<meta name="description" content="Express laundry with scheduled pickup and delivery. Ready in 2, 3, 6 or 12 hours. Order via WhatsApp.">
+<title>[Brand Anda] — Bali Premium Laundry, Pickup &amp; Delivery</title>
+<meta name="description" content="Premium laundry care in Bali with scheduled pickup and delivery. Ready in 2, 3, 6 or 12 hours. Order via WhatsApp.">
 <meta name="theme-color" content="#EDF3F2">
-<meta property="og:title" content="[Brand Anda] — Express Laundry">
-<meta property="og:description" content="Scheduled pickup, careful washing, delivery at a time we confirm with you.">
+<meta property="og:title" content="[Brand Anda] — Bali Premium Laundry">
+<meta property="og:description" content="Scheduled pickup, premium care for every garment, delivery at a time we confirm with you.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1630329273801-8f629dba0a72?auto=format&fit=crop&w=1200&h=630&q=70">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238FD3C8'/%3E%3Cstop offset='.55' stop-color='%23BBA8F2'/%3E%3Cstop offset='1' stop-color='%23FFD36E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='23' cy='22' r='5' fill='%230B3A3F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,8 +84,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;animation:rise 1.2s var(--ease) .85s both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .ticker{position:relative;z-index:2;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--display);font-variation-settings:"wdth" 100;font-weight:500;font-size:clamp(15px,1.4vw,18px)}
-.ticker .track{display:inline-flex;gap:28px;animation:marquee 38s linear infinite;padding-left:28px}
-.ticker span{display:inline-flex;align-items:center;gap:28px}
+.ticker .track{display:inline-flex;animation:marquee 38s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:28px;margin-right:28px}
 .ticker span::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--lagoon);opacity:.5}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -105,8 +105,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.7);opacity:.5}}
 .gal-stage.moved .gal-hint{opacity:0}
 .gal-pill{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;overflow:hidden;white-space:nowrap;background:var(--lagoon);color:var(--foam);border-radius:999px;padding:14px 0;pointer-events:none;font-family:var(--display);font-weight:600;font-size:16px}
-.gal-pill .track{display:inline-flex;gap:34px;padding-left:34px;animation:marquee 30s linear infinite}
-.gal-pill span{display:inline-flex;align-items:center;gap:34px}
+.gal-pill .track{display:inline-flex;animation:marquee 36s linear infinite}
+.gal-pill span{display:inline-flex;align-items:center;gap:34px;margin-right:34px}
 .gal-pill span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .gal-fallback{display:none;position:absolute;inset:0;overflow-x:auto;gap:12px;padding:70px 16px 80px;scroll-snap-type:x mandatory}
 .gal-stage.nogl{cursor:auto;touch-action:auto}
@@ -114,6 +114,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gal-stage.nogl #galCanvas,.gal-stage.nogl .gal-hint{display:none}
 .gal-fallback img{height:100%;width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:center;flex:none}
 @media (max-width:900px){.gal-head{grid-template-columns:1fr}.gal-hud.bl,.gal-hud.br{display:none}.gal-stage{height:clamp(440px,74vh,620px)}}
+
+/* ---------- Bali touches ---------- */
+.kamboja{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 18px 28px rgba(11,58,63,.16))}
+.kamboja.k1{right:clamp(14px,9vw,160px);top:clamp(110px,24vh,210px);width:clamp(120px,19vw,290px);animation:kspin 46s linear infinite}
+.kamboja.k2{right:clamp(150px,30vw,520px);top:clamp(70px,13vh,130px);width:clamp(54px,7vw,104px);animation:kspin 30s linear infinite reverse;opacity:.9}
+@keyframes kspin{to{transform:rotate(360deg)}}
+.greet{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:7px 16px 7px 8px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--line);font-weight:600;font-size:15px;animation:rise 1s var(--ease) .1s both}
+.greet svg{width:28px;height:28px}
+.poleng{height:26px;background:repeating-conic-gradient(var(--lagoon) 0 25%,#fff 0 50%) 0 0/26px 26px;border-block:2px solid var(--lagoon)}
+@media (max-width:700px){.kamboja.k2{display:none}.kamboja.k1{opacity:.55;top:90px}}
+
+/* ---------- Tier animations ---------- */
+.tier .tag{position:relative;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(105deg,var(--sun) 38%,#FFF4C8 50%,var(--sun) 62%) 100% 0/260% 100%;animation:shine 3.4s ease-in-out infinite}
+.tier .tag svg{width:11px;height:11px;flex:none}
+@keyframes shine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+.tier .tag::before{content:"";position:absolute;right:100%;top:50%;width:0;height:100%;transform:translateY(-50%);margin-right:2px;opacity:0;background:repeating-linear-gradient(180deg,rgba(11,58,63,.55) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.tier .tag.zoom{animation:tagZoom .95s cubic-bezier(.2,.9,.25,1.15) both,shine 3.4s ease-in-out .95s infinite}
+.tier .tag.zoom::before{animation:streaks .95s ease-out both}
+.tier .tag.zoom svg{animation:bolt .5s ease-in-out .35s 2}
+@keyframes tagZoom{0%{transform:translateX(-120px) skewX(-28deg) scaleX(1.7);opacity:0}45%{opacity:1}62%{transform:translateX(9px) skewX(-10deg) scaleX(1)}80%{transform:translateX(-3px) skewX(3deg)}100%{transform:none}}
+@keyframes streaks{0%{width:0;opacity:0}25%{width:90px;opacity:.9}100%{width:150px;opacity:0}}
+@keyframes bolt{50%{transform:scale(1.5) rotate(-12deg)}}
+.tier.pick button{animation:pickBg .8s var(--ease)}
+.tier.pick .hrs{animation:hrsPop .7s cubic-bezier(.3,1.7,.5,1)}
+.tier.pick .rate{animation:rateIn .6s var(--ease)}
+@keyframes pickBg{0%{background:var(--lilac)}100%{background:var(--mist)}}
+@keyframes hrsPop{0%{transform:scale(.7) rotate(-6deg)}60%{transform:scale(1.14) rotate(2deg)}100%{transform:none}}
+@keyframes rateIn{0%{transform:translateX(18px);opacity:0}100%{transform:none;opacity:1}}
+.tier button{transform-origin:left center}
+.calc .svc.swap{animation:svcIn .5s var(--ease)}
+@keyframes svcIn{0%{transform:translateY(14px);opacity:0;filter:blur(4px)}100%{transform:none;opacity:1;filter:none}}
+.calc.flash::before{animation:spin 18s linear infinite,glow .8s ease-out}
+@keyframes glow{0%{opacity:.95;transform:scale(1.25)}100%{opacity:.45}}
 
 /* ---------- Section shell ---------- */
 section{position:relative}
@@ -280,6 +313,13 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="kg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC94D"/><stop offset=".3" stop-color="#FFE9A8"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F9D9E2"/></radialGradient>
+  <symbol id="kamboja" viewBox="0 0 100 100"><g fill="url(#kg)" stroke="#F0BFCB" stroke-width="1" stroke-linejoin="round">
+    <path id="kp" d="M50 52C34 44 30 16 47 3C60 10 70 34 50 52Z"/>
+    <use href="#kp" transform="rotate(72 50 50)"/><use href="#kp" transform="rotate(144 50 50)"/><use href="#kp" transform="rotate(216 50 50)"/><use href="#kp" transform="rotate(288 50 50)"/>
+  </g><circle cx="50" cy="50" r="5" fill="#FFC94D"/></symbol>
+</defs></svg>
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="[Brand Anda] home"><i aria-hidden="true"></i><span data-brand>[Brand Anda]</span></a>
@@ -303,7 +343,10 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
   <section class="hero" aria-labelledby="heroTitle">
     <canvas id="bubbles" aria-hidden="true"></canvas>
     <div class="hero-fallback" id="heroFallback" aria-hidden="true"></div>
+    <svg class="kamboja k1" viewBox="0 0 100 100" aria-hidden="true"><use href="#kamboja"/></svg>
+    <svg class="kamboja k2" viewBox="0 0 100 100" aria-hidden="true"><use href="#kamboja"/></svg>
     <div class="wrap hero-inner">
+      <p class="greet"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kamboja"/></svg><span data-i18n="hero.greet">Om Swastiastu. Welcome to Bali.</span></p>
       <h1 id="heroTitle" data-i18n="hero.title">Today’s laundry, back in as little as 2 hours.</h1>
       <div class="hero-row">
         <p class="lede" data-i18n="hero.lede">Scheduled pickup, careful washing, and delivery at a time we confirm with you.</p>
@@ -351,8 +394,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
         <figure><img src="https://images.unsplash.com/photo-1599670998937-441a3a74b2f1?auto=format&fit=crop&w=1000&q=70" alt="Hands lacing a freshly cleaned pair of white sneakers" loading="lazy"></figure>
         <div class="shoe-body">
           <h3 data-i18n="shoe.title">Shoe clean, ready in 6–12 hours</h3>
-          <div class="rate">Rp 60.000 <span data-i18n="shoe.per">/ pair</span></div>
-          <p data-i18n="shoe.text">Free pickup and delivery within 1 km of our outlet. Beyond that a delivery fee applies, so message us on WhatsApp first.</p>
+          <div class="rate">Rp 55.000 <span data-i18n="shoe.per">/ pair</span></div>
           <a class="btn btn-wa" data-wa="shoe" href="#" target="_blank" rel="noopener" data-i18n="shoe.cta">Ask about shoe cleaning</a>
         </div>
       </div>
@@ -405,12 +447,12 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       <h2 id="galTitle" data-i18n="gal.title">Fresh, folded, and everywhere.</h2>
       <p data-i18n="gal.lede">A small look at the fabrics, finishes and places we work with. Grab the grid and look around.</p>
     </div>
-    <div class="gal-stage" id="galStage" data-photos="1567113463300-102a7eb3cb26,1604176354204-9268737828e4,1504198458649-3128b932f49e,1699797467199-6bdf301649e8,1634665810235-011d663754e7,1588610992315-5654831ceebd,1598535746036-87d13382f6a6,1604335399105-a0c585fd81a1,1610305401607-8745a10c75dd,1551761429-8232f9f5955c,1600014190031-11dccd559665,1635716991409-00154370338f,1787074614697-dadf1123b83f,1684248850355-19f3efb72f1f,1714321960831-c8753b534400,1603244873016-c0ede259d131,1682403683750-57a6803926fd,1664571024242-0a17afe28c92,1600177805311-a0dc28c39bdf,1651157630480-f77cc6a73afe,1604842937136-1648761a6256,1617347454431-f49d7ff5c3b1">
+    <div class="gal-stage" id="galStage" data-photos="1567113463300-102a7eb3cb26,1555400038-63f5ba517a47,1604176354204-9268737828e4,1523539693385-e5e891eb4465,1504198458649-3128b932f49e,1604999333679-b86d54738315,1699797467199-6bdf301649e8,1537996194471-e657df975ab4,1634665810235-011d663754e7,1775829245089-64b242884cd3,1588610992315-5654831ceebd,1577717903315-1691ae25ab3f,1598535746036-87d13382f6a6,1761154919797-c0fc58e464df,1604335399105-a0c585fd81a1,1546484475-7f7bd55792da,1610305401607-8745a10c75dd,1587632467120-c79b296a5dda,1551761429-8232f9f5955c,1565970141239-7836886ade57,1600014190031-11dccd559665,1565970141921-bdde848fdc16,1635716991409-00154370338f,1778500442315-87726b43656b,1787074614697-dadf1123b83f,1692736933760-8a8a9b8c1b6f,1684248850355-19f3efb72f1f,1523471826770-c437b4636fe6,1714321960831-c8753b534400,1638232928539-6e91c47ddec5,1603244873016-c0ede259d131,1617811449482-31093c8cee16,1682403683750-57a6803926fd,1766854269605-bd06cb72217e,1664571024242-0a17afe28c92,1600177805311-a0dc28c39bdf,1651157630480-f77cc6a73afe,1604842937136-1648761a6256,1617347454431-f49d7ff5c3b1">
       <canvas id="galCanvas" aria-hidden="true"></canvas>
       <div class="gal-hud tl" id="hudX">X +000.0</div><div class="gal-hud tr" id="hudY">Y +000.0</div>
       <div class="gal-hud bl" id="hudLat">8°40′S</div><div class="gal-hud br" id="hudLon">115°10′E</div>
       <div class="gal-hint"><i></i><span data-i18n="gal.hint">Drag to explore</span></div>
-      <div class="gal-pill" aria-hidden="true"><div class="track"><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span></div></div>
+      <div class="gal-pill" aria-hidden="true"><div class="track"><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span></div></div>
       <div class="gal-fallback"><img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"></div>
     </div>
   </section>
@@ -477,6 +519,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
     </div>
   </section>
 </main>
+<div class="poleng" aria-hidden="true"></div>
 
 <footer>
   <div class="wrap">
@@ -517,10 +560,10 @@ const SITE = {
   whatsapp: "6282241228112",
   areas: ["Jimbaran","Nusa Dua","Uluwatu","Ungasan","Pecatu","South Kuta"],
   tiers: [
-    {id:"2h", hrs:2, rate:60000, min:2,   fastest:true},
-    {id:"3h", hrs:3, rate:50000, min:2.2},
-    {id:"6h", hrs:6, rate:40000, min:3},
-    {id:"12h",hrs:12,rate:30000, min:3.9}
+    {id:"2h", hrs:2, rate:55000, min:2,   fastest:true},
+    {id:"3h", hrs:3, rate:45000, min:2.2},
+    {id:"6h", hrs:6, rate:35000, min:3},
+    {id:"12h",hrs:12,rate:25000, min:3.9}
   ]
 };
 
@@ -528,36 +571,35 @@ const I18N = {
   en:{
     "nav.pricing":"Pricing","nav.services":"Services","nav.how":"How it works","nav.areas":"Areas",
     "cta.order":"Order now","cta.wa":"Order via WhatsApp","cta.pricing":"See pricing","cta.waNow":"Order now via WhatsApp",
-    "hero.title":"Today’s laundry, back in as little as 2 hours.",
-    "hero.lede":"Scheduled pickup, careful washing, and delivery at a time we confirm with you.",
-    "pricing.title":"Pick your speed.",
+    "hero.title":"Bali’s freshest laundry, back in as little as 2 hours.",
+    "hero.lede":"Scheduled pickup, premium care for every garment, and delivery at a time we confirm with you.",
+    "pricing.title":"Choose your premium care.",
     "pricing.lede":"Priced per kilo. Free pickup and delivery on every kilo package, with the schedule confirmed on WhatsApp.",
-    "tier.name":"{h}-hour express","tier.hyper":"Hyper express","tier.ultra":"Ultra express","tier.exp":"Express",
-    "tier.meta":"Ready within {h} hours. Minimum {m} kg.","tier.per":"per kg","tier.fastest":"Fastest",
+    "tier.name":"{h}-hour express","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Select",
+    "tier.meta":"Premium handling, ready within {h} hours. Minimum {m} kg.","tier.per":"per kg","tier.fastest":"Fastest",
     "calc.title":"Estimate your order","calc.total":"Estimated total",
     "calc.min":"Charged at the {m} kg minimum.","calc.ok":"{k} kg × {r} per kg",
-    "calc.btn":"Order {h}-hour service","calc.fine":"Final price follows the weight measured at our outlet.",
-    "shoe.title":"Shoe clean, ready in 6–12 hours","shoe.per":"/ pair",
-    "shoe.text":"Free pickup and delivery within 1 km of our outlet. Beyond that a delivery fee applies, so message us on WhatsApp first.",
-    "shoe.cta":"Ask about shoe cleaning",
-    "services.title":"Laundry, done with care.","services.lede":"From everyday clothes to the sneakers you travelled in.",
+    "calc.btn":"Order {h}-hour care","calc.fine":"Final price follows the weight measured at our outlet.",
+    "shoe.title":"Premium sneaker care, ready in 6–12 hours","shoe.per":"/ pair",
+    "shoe.cta":"Ask about sneaker care",
+    "services.title":"Premium care for every thread.","services.lede":"From everyday clothes to the sneakers you travelled in.",
     "svc1.title":"Eco premium laundry","svc1.text":"Plant-based detergent, careful sorting, and a neat fold. Choose a speed from 2 to 12 hours.",
     "svc2.title":"Detergent & fabric care","svc2.text":"Selected detergents and washing methods suited to each fabric, so your clothes keep their colour and feel.",
     "svc2.cta":"Ask about fabric care",
-    "why.title":"Why people book with us","why.1":"Easy booking on WhatsApp","why.2":"Express options from 2 to 12 hours",
-    "why.3":"Selected, plant-based detergents","why.4":"Careful handling and a neat finish","why.5":"Picked up and dropped off at your door","why.6":"Delivery time confirmed with you",
+    "why.title":"Why people book with us","why.1":"Easy booking on WhatsApp","why.2":"Premium care from 2 to 12 hours",
+    "why.3":"Selected, plant-based detergents","why.4":"Checked piece by piece, neatly finished","why.5":"Picked up and dropped off at your door","why.6":"Delivery time confirmed with you",
     "how.title":"Three steps, no laundry day.","how.lede":"You send a location. We take care of everything between pickup and your doorstep.",
     "how.1t":"Book your pickup","how.1p":"Send your location and preferred time on WhatsApp. We confirm the schedule.",
     "how.2t":"We wash with care","how.2p":"Your laundry is checked, sorted, washed, dried and folded according to your service.",
     "how.3t":"Delivered to you","how.3p":"We coordinate the delivery time and confirm when to expect us.",
     "areas.title":"Where we pick up.","areas.lede":"South Bali, from the beach villas to the cliff tops. Nearby areas may be covered too.",
     "areas.chip":"Outside these areas? Message us to check availability.","areas.cta":"Check my area","areas.pick":"Free pickup",
-    "gal.title":"Fresh, folded, and everywhere.","gal.lede":"A small look at the fabrics, finishes and places we work with. Grab the grid and look around.","gal.hint":"Drag to explore","gal.k1":"Wash","gal.k2":"Dry","gal.k3":"Press","gal.k4":"Fold","gal.k5":"Pick up","gal.k6":"Deliver",
+    "gal.title":"Fresh linen, Bali light.","gal.lede":"Fabrics, finishes and the island we call home. Grab the grid and look around.","hero.greet":"Om Swastiastu. Welcome to Bali.","tier.sel":"Select","tier.cls":"Classic","gal.hint":"Drag to explore","gal.k1":"Wash","gal.k2":"Dry","gal.k3":"Press","gal.k4":"Fold","gal.k5":"Pick up","gal.k6":"Deliver",
     "final.title":"Send your location. We’ll handle the rest.","final.text":"Tell us when to come by and which speed you need. We reply on WhatsApp to confirm.",
-    "foot.desc":"Laundry with plant-based detergent, express options, and scheduled pickup and delivery in South Bali.",
+    "foot.desc":"Premium laundry care with plant-based detergent, and scheduled pickup and delivery in South Bali.",
     "foot.menu":"Menu","foot.contact":"Contact","foot.wa":"WhatsApp us","foot.rights":"All rights reserved.","foot.credits":"Photos from Unsplash. Video from Pixabay.",
     "wa.order":"Hi {b}, I'd like to book a laundry pickup.\nLocation: \nPreferred time: ",
-    "wa.calc":"Hi {b}, I'd like to order {h}-hour express laundry, about {k} kg (estimate {t}).\nLocation: \nPickup time: ",
+    "wa.calc":"Hi {b}, I'd like to order {h}-hour premium laundry care, about {k} kg (estimate {t}).\nLocation: \nPickup time: ",
     "wa.shoe":"Hi {b}, I'd like to have my shoes cleaned.\nNumber of pairs: \nLocation: ",
     "wa.fabric":"Hi {b}, I have a question about fabric care for: ",
     "wa.area":"Hi {b}, do you pick up in my area? My location: "
@@ -565,36 +607,35 @@ const I18N = {
   id:{
     "nav.pricing":"Harga","nav.services":"Layanan","nav.how":"Cara kerja","nav.areas":"Area",
     "cta.order":"Pesan sekarang","cta.wa":"Pesan via WhatsApp","cta.pricing":"Lihat harga","cta.waNow":"Pesan sekarang via WhatsApp",
-    "hero.title":"Cucian hari ini, kembali dalam 2 jam saja.",
-    "hero.lede":"Penjemputan terjadwal, pencucian teliti, dan pengantaran di jam yang kami konfirmasi bersama Anda.",
-    "pricing.title":"Pilih kecepatannya.",
+    "hero.title":"Laundry segar ala Bali, kembali dalam 2 jam saja.",
+    "hero.lede":"Penjemputan terjadwal, perawatan premium untuk setiap pakaian, dan pengantaran di jam yang kami konfirmasi bersama Anda.",
+    "pricing.title":"Pilih perawatan premium Anda.",
     "pricing.lede":"Harga per kilo. Gratis antar-jemput untuk semua paket kiloan, jadwal dikonfirmasi lewat WhatsApp.",
-    "tier.name":"Ekspres {h} jam","tier.hyper":"Hyper ekspres","tier.ultra":"Ultra ekspres","tier.exp":"Ekspres",
-    "tier.meta":"Selesai dalam {h} jam. Minimal {m} kg.","tier.per":"per kg","tier.fastest":"Tercepat",
+    "tier.name":"Ekspres {h} jam","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Pilihan",
+    "tier.meta":"Perawatan premium, selesai dalam {h} jam. Minimal {m} kg.","tier.per":"per kg","tier.fastest":"Tercepat",
     "calc.title":"Hitung perkiraan biaya","calc.total":"Perkiraan total",
     "calc.min":"Dihitung minimal {m} kg.","calc.ok":"{k} kg × {r} per kg",
-    "calc.btn":"Pesan layanan {h} jam","calc.fine":"Harga akhir mengikuti berat yang ditimbang di outlet kami.",
-    "shoe.title":"Cuci sepatu, selesai 6–12 jam","shoe.per":"/ pasang",
-    "shoe.text":"Gratis antar-jemput dalam radius 1 km dari outlet. Lebih dari itu ada ongkos kirim, jadi hubungi kami lewat WhatsApp dulu.",
-    "shoe.cta":"Tanya soal cuci sepatu",
-    "services.title":"Laundry, dikerjakan dengan teliti.","services.lede":"Dari baju sehari-hari sampai sepatu yang Anda bawa jalan-jalan.",
+    "calc.btn":"Pesan perawatan {h} jam","calc.fine":"Harga akhir mengikuti berat yang ditimbang di outlet kami.",
+    "shoe.title":"Perawatan sepatu premium, selesai 6–12 jam","shoe.per":"/ pasang",
+    "shoe.cta":"Tanya soal perawatan sepatu",
+    "services.title":"Perawatan premium untuk setiap helai.","services.lede":"Dari baju sehari-hari sampai sepatu yang Anda bawa jalan-jalan.",
     "svc1.title":"Laundry eco premium","svc1.text":"Deterjen nabati, pemilahan teliti, dan lipatan rapi. Pilih kecepatan 2 sampai 12 jam.",
     "svc2.title":"Deterjen & perawatan bahan","svc2.text":"Deterjen pilihan dan cara cuci yang sesuai tiap bahan, supaya warna dan tekstur pakaian tetap terjaga.",
     "svc2.cta":"Tanya soal perawatan bahan",
-    "why.title":"Kenapa orang memesan di sini","why.1":"Pesan mudah lewat WhatsApp","why.2":"Pilihan ekspres 2 sampai 12 jam",
-    "why.3":"Deterjen pilihan berbahan nabati","why.4":"Ditangani hati-hati, hasil rapi","why.5":"Dijemput dan diantar ke pintu Anda","why.6":"Jam antar dikonfirmasi dengan Anda",
+    "why.title":"Kenapa orang memesan di sini","why.1":"Pesan mudah lewat WhatsApp","why.2":"Perawatan premium 2 sampai 12 jam",
+    "why.3":"Deterjen pilihan berbahan nabati","why.4":"Dicek satu per satu, hasil rapi","why.5":"Dijemput dan diantar ke pintu Anda","why.6":"Jam antar dikonfirmasi dengan Anda",
     "how.title":"Tiga langkah, tanpa repot nyuci.","how.lede":"Anda kirim lokasi. Kami urus semuanya dari penjemputan sampai depan pintu.",
     "how.1t":"Pesan penjemputan","how.1p":"Kirim lokasi dan jam yang diinginkan lewat WhatsApp. Kami konfirmasi jadwalnya.",
     "how.2t":"Kami cuci dengan teliti","how.2p":"Cucian dicek, dipilah, dicuci, dikeringkan, dan dilipat sesuai layanan Anda.",
     "how.3t":"Diantar ke Anda","how.3p":"Kami atur jam pengantaran dan konfirmasi perkiraan tibanya.",
     "areas.title":"Area penjemputan.","areas.lede":"Bali Selatan, dari vila tepi pantai sampai atas tebing. Area sekitar mungkin juga terjangkau.",
     "areas.chip":"Di luar area ini? Hubungi kami untuk cek ketersediaan.","areas.cta":"Cek area saya","areas.pick":"Gratis jemput",
-    "gal.title":"Segar, rapi, di mana-mana.","gal.lede":"Sekilas bahan, hasil akhir, dan tempat yang kami layani. Geser kisinya dan lihat-lihat.","gal.hint":"Geser untuk menjelajah","gal.k1":"Cuci","gal.k2":"Kering","gal.k3":"Setrika","gal.k4":"Lipat","gal.k5":"Jemput","gal.k6":"Antar",
+    "gal.title":"Linen segar, cahaya Bali.","gal.lede":"Bahan, hasil akhir, dan pulau yang kami sebut rumah. Geser kisinya dan lihat-lihat.","hero.greet":"Om Swastiastu. Selamat datang di Bali.","tier.sel":"Pilihan","tier.cls":"Klasik","gal.hint":"Geser untuk menjelajah","gal.k1":"Cuci","gal.k2":"Kering","gal.k3":"Setrika","gal.k4":"Lipat","gal.k5":"Jemput","gal.k6":"Antar",
     "final.title":"Kirim lokasi Anda. Sisanya kami urus.","final.text":"Beri tahu kapan kami datang dan kecepatan yang Anda pilih. Kami balas di WhatsApp untuk konfirmasi.",
-    "foot.desc":"Laundry dengan deterjen nabati, pilihan ekspres, serta antar-jemput terjadwal di Bali Selatan.",
+    "foot.desc":"Perawatan laundry premium dengan deterjen nabati, serta antar-jemput terjadwal di Bali Selatan.",
     "foot.menu":"Menu","foot.contact":"Kontak","foot.wa":"Chat WhatsApp","foot.rights":"Hak cipta dilindungi.","foot.credits":"Foto dari Unsplash. Video dari Pixabay.",
     "wa.order":"Halo {b}, saya mau pesan jemput laundry.\nLokasi: \nJam jemput: ",
-    "wa.calc":"Halo {b}, saya mau pesan laundry ekspres {h} jam, sekitar {k} kg (perkiraan {t}).\nLokasi: \nJam jemput: ",
+    "wa.calc":"Halo {b}, saya mau pesan perawatan laundry premium {h} jam, sekitar {k} kg (perkiraan {t}).\nLokasi: \nJam jemput: ",
     "wa.shoe":"Halo {b}, saya mau cuci sepatu.\nJumlah pasang: \nLokasi: ",
     "wa.fabric":"Halo {b}, saya mau tanya perawatan bahan untuk: ",
     "wa.area":"Halo {b}, apakah area saya bisa dijemput? Lokasi saya: "
@@ -613,34 +654,41 @@ const waLink = msg => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
 const state = { tier: SITE.tiers[0], kg: 4 };
 
 function tierName(tr){
-  const label = tr.hrs === 2 ? t("tier.hyper") : tr.hrs === 3 ? t("tier.ultra") : t("tier.exp");
-  return label + " " + tr.hrs + (lang === "id" ? "\u00a0jam" : "\u2011hour");
+  const label = tr.hrs === 2 ? t("tier.hyper") : tr.hrs === 3 ? t("tier.ultra") : tr.hrs === 6 ? t("tier.sel") : t("tier.cls");
+  return lang === "id" ? label + "\u00a0" + tr.hrs + "\u00a0jam" : label + " " + tr.hrs + "\u2011hour care";
 }
 
-function renderTiers(){
+function renderTiers(anim){
   const ul = document.getElementById("tiers");
   ul.innerHTML = "";
   SITE.tiers.forEach(tr => {
     const li = document.createElement("li");
     li.className = "tier";
     li.setAttribute("aria-current", tr === state.tier ? "true" : "false");
+    if (anim && tr === state.tier) li.classList.add("pick");
     li.innerHTML = `<button type="button">
       <span class="hrs">${tr.hrs}<small>${lang === "id" ? "jam" : "h"}</small></span>
-      <span><span class="name">${tierName(tr)}${tr.fastest ? `<span class="tag">${t("tier.fastest")}</span>` : ""}</span>
+      <span><span class="name">${tierName(tr)}${tr.fastest ? `<span class="tag${anim && tr === state.tier ? " zoom" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#0B3A3F"/></svg>${t("tier.fastest")}</span>` : ""}</span>
       <span class="meta">${t("tier.meta",{h:tr.hrs,m:kgMin(tr.min)})}</span></span>
       <span class="rate">${rp(tr.rate)}<small>${t("tier.per")}</small></span></button>`;
-    li.querySelector("button").addEventListener("click", () => { state.tier = tr; renderTiers(); renderCalc(); });
+    li.querySelector("button").addEventListener("click", () => { if (state.tier === tr) return; state.tier = tr; renderTiers(true); renderCalc(true); });
     ul.appendChild(li);
   });
 }
 
-function renderCalc(){
+let shownTotal = 0, totalRaf = 0;
+function renderCalc(anim){
   const tr = state.tier;
   const billed = Math.max(state.kg, tr.min);
   const total = billed * tr.rate;
-  document.getElementById("calcSvc").textContent = tierName(tr);
+  const svcEl = document.getElementById("calcSvc"); svcEl.textContent = tierName(tr);
+  if (anim) { svcEl.classList.remove("swap"); void svcEl.offsetWidth; svcEl.classList.add("swap"); const c = svcEl.closest(".calc"); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }
   document.getElementById("kg").innerHTML = `${kgFmt(state.kg)}<small>kg</small>`;
-  document.getElementById("total").textContent = rp(total);
+  const totEl = document.getElementById("total");
+  cancelAnimationFrame(totalRaf);
+  if (anim && !reduce) { const from = shownTotal, t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / 550), e = 1 - Math.pow(1 - k, 3); totEl.textContent = rp(from + (total - from) * e); if (k < 1) totalRaf = requestAnimationFrame(step); }; totalRaf = requestAnimationFrame(step); }
+  else totEl.textContent = rp(total);
+  shownTotal = total;
   document.getElementById("calcNote").textContent = state.kg < tr.min ? t("calc.min",{m:kgMin(tr.min)}) : t("calc.ok",{k:kgFmt(state.kg), r:rp(tr.rate)});
   const btn = document.getElementById("calcBtn");
   btn.textContent = t("calc.btn",{h:tr.hrs});
@@ -690,6 +738,9 @@ function onScroll(y){
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* Play the "Fastest" tag animation once when pricing first appears */
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { renderTiers(true); o.disconnect(); } }, {threshold:.5}).observe(document.getElementById("tiers"));
 
 /* Lazy-load + pause off-screen videos */
 const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -837,7 +888,7 @@ try {
 
   const CW = 2.0, CH = 2.6, GAP = .35, COLS = 9, ROWS = 4;
   const PX = (CW + GAP) * COLS, PY = (CH + GAP) * ROWS;
-  const EMPTY = new Set([2, 8, 11, 14, 19, 23, 26, 30, 33]);
+  const EMPTY = new Set([5, 16, 27]);
   const ids = stage.dataset.photos.split(",");
   const geo = new THREE.PlaneGeometry(CW, CH, 20, 26);
 

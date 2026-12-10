@@ -28,3 +28,10 @@ Teks EN/ID ada di objek `I18N` tepat di bawahnya.
 - Video tambahan di `assets/` (`iron`, `line`, `beach`, `film`): Pixabay (Pixabay Content License), dikompres dan dipotong untuk web.
 - Galeri geser (Three.js) memakai foto Unsplash yang sama, dimuat langsung dari images.unsplash.com.
 - Scroll memakai scroll bawaan browser (tanpa Lenis).
+
+## Versi sebelumnya (untuk undo)
+Setiap kali index.html diganti, versi lama disimpan sebagai file di folder yang sama (supaya path assets tetap jalan):
+- `index-rev2.html`: revisi 2 (ada video band yang membesar saat scroll + Lenis)
+- `index-rev3.html`: revisi 3 (galeri grid melengkung, scroll normal, tanpa video band)
+- `index.html`: revisi 4 (terkini: nuansa Bali, teks premium, harga -5rb, animasi paket)
+Untuk undo: salin isi `index-revN.html` ke `index.html` (atau minta Claude melakukannya). Aset video/foto lama tetap ada.
