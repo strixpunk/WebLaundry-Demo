@@ -158,8 +158,11 @@ section{position:relative}
 /* ---------- Pricing ---------- */
 .pricing{background:var(--foam);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:-1px}
 .price-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);align-items:start}
-.tiers{list-style:none;border-top:1.5px solid var(--lagoon)}
-.tier{border-bottom:1px solid var(--line)}
+.tiers{list-style:none}
+.tier{position:relative}
+.tier::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:var(--line);transition:opacity .25s}
+.tier:first-child::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1.5px;background:var(--lagoon);transition:opacity .25s}
+.tier[aria-current="true"]::after,.tier:hover::after,.tier:has(+ .tier[aria-current="true"])::after,.tier:has(+ .tier:hover)::after,.tier[aria-current="true"]:first-child::before,.tier:first-child:hover::before{opacity:0}
 .tier button{width:100%;display:grid;grid-template-columns:clamp(104px,12vw,170px) 1fr auto;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(18px,2.2vw,28px) 8px;text-align:left;transition:background .35s,padding .35s var(--ease);border-radius:18px}
 .tier button:hover{background:var(--mist)}
 .tier .hrs{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,78px);line-height:1;letter-spacing:.01em;font-variation-settings:"wdth" 92;font-variant-numeric:lining-nums;white-space:nowrap;transition:font-variation-settings .6s var(--ease)}
