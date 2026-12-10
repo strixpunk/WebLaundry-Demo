@@ -34,5 +34,6 @@ Setiap kali index.html diganti, versi lama disimpan sebagai file di folder yang 
 - `index-rev2.html`: revisi 2 (ada video band yang membesar saat scroll + Lenis)
 - `index-rev3.html`: revisi 3 (galeri grid melengkung, scroll normal, tanpa video band)
 - `index-rev4.html`: revisi 4 (nuansa Bali, teks premium, harga -5rb, animasi paket)
-- `index.html`: revisi 5 (terkini: tanpa kotak kosong di galeri, tombol Order mobile diberi border)
+- `index-rev5.html`: revisi 5 (tanpa kotak kosong di galeri, tombol Order mobile diberi border, masih ada bunga besar di hero)
+- `index.html`: revisi 6 (terkini: bunga besar di hero dihapus)
 Untuk undo: salin isi `index-revN.html` ke `index.html` (atau minta Claude melakukannya). Aset video/foto lama tetap ada.
