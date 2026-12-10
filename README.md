@@ -25,3 +25,6 @@ Teks EN/ID ada di objek `I18N` tepat di bawahnya.
 
 - Foto: Unsplash (Unsplash License), ditautkan langsung dari images.unsplash.com.
 - Video `assets/drum.mp4`: Pixabay (Pixabay Content License), "Laundry in a washing machine" oleh iha31.
+- Video tambahan di `assets/` (`iron`, `line`, `beach`, `film`): Pixabay (Pixabay Content License), dikompres dan dipotong untuk web.
+- Galeri geser (Three.js) memakai foto Unsplash yang sama, dimuat langsung dari images.unsplash.com.
+- Scroll memakai scroll bawaan browser (tanpa Lenis).

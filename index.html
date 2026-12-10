@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#EDF3F2">
 <meta property="og:title" content="[Brand Anda] — Express Laundry">
 <meta property="og:description" content="Scheduled pickup, careful washing, delivery at a time we confirm with you.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1635274605638-d44babc08a4f?auto=format&fit=crop&w=1200&h=630&q=70">
+<meta property="og:image" content="https://images.unsplash.com/photo-1630329273801-8f629dba0a72?auto=format&fit=crop&w=1200&h=630&q=70">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238FD3C8'/%3E%3Cstop offset='.55' stop-color='%23BBA8F2'/%3E%3Cstop offset='1' stop-color='%23FFD36E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='23' cy='22' r='5' fill='%230B3A3F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,8 @@
   --ease:cubic-bezier(.22,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--mist);color:var(--lagoon);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video,canvas{display:block;max-width:100%}
 a{color:inherit}
@@ -88,16 +89,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ticker span::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--lagoon);opacity:.5}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
-/* ---------- Video band ---------- */
-.band{position:relative;height:145vh;background:var(--mist)}
-.band-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
-.band-media{position:absolute;inset:0;clip-path:inset(var(--ci,14%) var(--cx,22%) round var(--cr,44px));will-change:clip-path}
-.band-media video{width:100%;height:100%;object-fit:cover;transform:scale(var(--vs,1.08));filter:contrast(1.08) saturate(1.18) brightness(1.03)}
-.band-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:180px}
-.band-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,58,63,.05) 30%,rgba(11,58,63,.65))}
-.band-copy{position:relative;z-index:2;align-self:end;width:100%;padding-bottom:clamp(40px,9vh,90px);color:var(--foam);opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0)) * 30px))}
-.band-copy h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.4vw,84px);line-height:1.1;letter-spacing:-.02em;max-width:16ch;font-variation-settings:"wdth" 90}
-.band-copy p{margin-top:16px;max-width:42ch;font-size:18px;opacity:.9}
+
+/* ---------- Gallery (drag to explore) ---------- */
+.gallery{background:var(--mist);padding-top:clamp(70px,9vw,130px);overflow:hidden}
+.gal-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.gal-head h2{font-family:var(--display);font-weight:700;font-size:clamp(38px,5.6vw,88px);line-height:1.08;letter-spacing:-.02em;font-variation-settings:"wdth" 88}
+.gal-head p{color:var(--lagoon-2);max-width:44ch;font-size:18px}
+.gal-stage{position:relative;height:clamp(460px,78vh,760px);margin-inline:clamp(10px,2vw,28px);border-radius:clamp(26px,3.4vw,48px);overflow:hidden;background:radial-gradient(90% 90% at 50% 40%,#F7FBFA 0%,#DDEBE8 100%);border:1.5px solid var(--line);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gal-stage.drag{cursor:grabbing}
+#galCanvas{position:absolute;inset:0;width:100%;height:100%}
+.gal-hud{position:absolute;z-index:2;pointer-events:none;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--lagoon);padding:10px 16px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;border:1px solid var(--line)}
+.gal-hud.tl{left:16px;top:16px}.gal-hud.tr{right:16px;top:16px}.gal-hud.bl{left:16px;bottom:78px}.gal-hud.br{right:16px;bottom:78px}
+.gal-hint{position:absolute;z-index:2;left:50%;top:16px;transform:translateX(-50%);pointer-events:none;display:flex;align-items:center;gap:10px;background:var(--lagoon);color:var(--foam);font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:opacity .5s}
+.gal-hint i{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.5}}
+.gal-stage.moved .gal-hint{opacity:0}
+.gal-pill{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;overflow:hidden;white-space:nowrap;background:var(--lagoon);color:var(--foam);border-radius:999px;padding:14px 0;pointer-events:none;font-family:var(--display);font-weight:600;font-size:16px}
+.gal-pill .track{display:inline-flex;gap:34px;padding-left:34px;animation:marquee 30s linear infinite}
+.gal-pill span{display:inline-flex;align-items:center;gap:34px}
+.gal-pill span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.gal-fallback{display:none;position:absolute;inset:0;overflow-x:auto;gap:12px;padding:70px 16px 80px;scroll-snap-type:x mandatory}
+.gal-stage.nogl{cursor:auto;touch-action:auto}
+.gal-stage.nogl .gal-fallback{display:flex}
+.gal-stage.nogl #galCanvas,.gal-stage.nogl .gal-hint{display:none}
+.gal-fallback img{height:100%;width:auto;aspect-ratio:3/4;object-fit:cover;border-radius:22px;scroll-snap-align:center;flex:none}
+@media (max-width:900px){.gal-head{grid-template-columns:1fr}.gal-hud.bl,.gal-hud.br{display:none}.gal-stage{height:clamp(440px,74vh,620px)}}
 
 /* ---------- Section shell ---------- */
 section{position:relative}
@@ -111,10 +127,10 @@ section{position:relative}
 .price-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);align-items:start}
 .tiers{list-style:none;border-top:1.5px solid var(--lagoon)}
 .tier{border-bottom:1px solid var(--line)}
-.tier button{width:100%;display:grid;grid-template-columns:clamp(84px,11vw,150px) 1fr auto;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(18px,2.2vw,28px) 8px;text-align:left;transition:background .35s,padding .35s var(--ease);border-radius:18px}
+.tier button{width:100%;display:grid;grid-template-columns:clamp(104px,12vw,170px) 1fr auto;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(18px,2.2vw,28px) 8px;text-align:left;transition:background .35s,padding .35s var(--ease);border-radius:18px}
 .tier button:hover{background:var(--mist)}
-.tier .hrs{font-family:var(--display);font-weight:800;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.04em;font-variation-settings:"wdth" 75;transition:font-variation-settings .6s var(--ease)}
-.tier .hrs small{font-size:.32em;font-weight:600;letter-spacing:0;margin-left:2px}
+.tier .hrs{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,78px);line-height:1;letter-spacing:.01em;font-variation-settings:"wdth" 92;font-variant-numeric:lining-nums;white-space:nowrap;transition:font-variation-settings .6s var(--ease)}
+.tier .hrs small{font-size:.3em;font-weight:600;letter-spacing:.02em;margin-left:.22em}
 .tier .name{font-weight:700;font-size:19px;display:block}
 .tier .meta{color:var(--lagoon-2);font-size:15px}
 .tier .rate{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,28px);font-variation-settings:"wdth" 100;text-align:right;white-space:nowrap}
@@ -123,6 +139,7 @@ section{position:relative}
 .tier[aria-current="true"] button{background:var(--mist)}
 .tier[aria-current="true"] .hrs{font-variation-settings:"wdth" 100}
 .calc{position:sticky;top:96px;background:var(--lagoon);color:var(--foam);border-radius:32px;padding:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate}
+.calc>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.28;mix-blend-mode:screen}
 .calc::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;border-radius:50%;background:conic-gradient(from 120deg,var(--aqua),var(--lilac),var(--sun),var(--aqua));filter:blur(50px);opacity:.45;z-index:-1;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .calc h3{font-size:16px;font-weight:600;opacity:.8}
@@ -171,8 +188,9 @@ section{position:relative}
 .steps-sec .sec-head p{color:rgba(255,255,255,.75)}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);counter-reset:s}
 .step{position:relative;border-radius:32px;overflow:hidden;min-height:clamp(380px,42vw,520px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,2.6vw,34px);isolation:isolate}
-.step img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
-.step:hover img{transform:scale(1.05)}
+.step img,.step video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.step:hover img,.step:hover video{transform:scale(1.05)}
+.step video{filter:saturate(1.1) contrast(1.04)}
 .step::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,58,63,0) 25%,rgba(11,58,63,.88) 85%)}
 .step .n{position:absolute;top:22px;left:22px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35)}
 .step h3{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em;font-variation-settings:"wdth" 95}
@@ -190,7 +208,7 @@ section{position:relative}
 .area-list li{white-space:nowrap}
 .area-list li em{white-space:nowrap;font-style:normal;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;color:var(--lagoon-2)}
 .area-photo{position:relative;border-radius:32px;overflow:hidden;min-height:420px}
-.area-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area-photo img,.area-photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .area-photo .chip{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .area-photo .chip p{font-weight:600;max-width:30ch;line-height:1.4}
 .area-photo .chip .btn{padding:.7em 1.1em;font-size:15px}
@@ -198,8 +216,8 @@ section{position:relative}
 /* ---------- Final CTA ---------- */
 .final{background:var(--mist);padding-bottom:clamp(40px,6vw,72px)}
 .final-card{position:relative;border-radius:clamp(32px,4vw,56px);overflow:hidden;background:var(--lagoon);color:var(--foam);padding:clamp(40px,7vw,110px) clamp(24px,6vw,96px);isolation:isolate}
-.final-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35;mix-blend-mode:luminosity}
-.final-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(187,168,242,.45),transparent 60%),linear-gradient(90deg,rgba(11,58,63,.95) 30%,rgba(11,58,63,.55))}
+.final-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.62;filter:contrast(1.08) saturate(1.15)}
+.final-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 100% 0%,rgba(187,168,242,.35),transparent 60%),linear-gradient(90deg,rgba(11,58,63,.92) 22%,rgba(11,58,63,.25))}
 .final-card h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,112px);line-height:1.08;letter-spacing:-.02em;max-width:13ch;font-variation-settings:"wdth" 92}
 .final-card p{margin-top:20px;max-width:40ch;font-size:19px;opacity:.85}
 .final-card .btn{margin-top:30px;background:var(--foam);color:var(--lagoon);font-size:17px;padding:1.05em 1.7em}
@@ -247,18 +265,16 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
   .nav .wrap{gap:12px}
   .hero-inner{padding-top:120px}
   .hero .ctas .btn{flex:1;justify-content:center}
-  .tier button{grid-template-columns:72px 1fr;row-gap:4px}
+  .tier button{grid-template-columns:92px 1fr;row-gap:4px}
   .tier .rate{grid-column:2;text-align:left}
   .why ul{grid-template-columns:1fr}
   .shoe{grid-template-columns:1fr}
-  .band{height:130vh}
   .area-photo{min-height:360px}
   .total{flex-direction:column;align-items:flex-start;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .band{height:auto}.band-sticky{position:relative;height:80svh}
 }
 </style>
 </head>
@@ -305,17 +321,6 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
   </section>
 
   <!-- VIDEO BAND -->
-  <section class="band" id="band" aria-label="Our process">
-    <div class="band-sticky">
-      <div class="band-media">
-        <video src="assets/drum.mp4" poster="assets/drum-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      </div>
-      <div class="wrap band-copy">
-        <h2 data-i18n="band.title">Checked, sorted, washed, dried and folded.</h2>
-        <p data-i18n="band.text">Every load is handled according to the service you choose, with detergents and washing methods matched to your fabrics.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- PRICING -->
   <section class="pricing sec" id="pricing" aria-labelledby="pricingTitle">
@@ -327,6 +332,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       <div class="price-grid">
         <ul class="tiers reveal" id="tiers"></ul>
         <aside class="calc reveal" aria-labelledby="calcTitle">
+          <video data-src="assets/film.mp4" poster="assets/film-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           <h3 id="calcTitle" data-i18n="calc.title">Estimate your order</h3>
           <div class="svc" id="calcSvc" aria-live="polite"></div>
           <div class="stepper">
@@ -342,7 +348,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       </div>
 
       <div class="shoe reveal">
-        <figure><img src="https://images.unsplash.com/photo-1544441892-794166f1e3be?auto=format&fit=crop&w=1000&q=70" alt="A pair of clean white low-top sneakers" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1599670998937-441a3a74b2f1?auto=format&fit=crop&w=1000&q=70" alt="Hands lacing a freshly cleaned pair of white sneakers" loading="lazy"></figure>
         <div class="shoe-body">
           <h3 data-i18n="shoe.title">Shoe clean, ready in 6–12 hours</h3>
           <div class="rate">Rp 60.000 <span data-i18n="shoe.per">/ pair</span></div>
@@ -362,14 +368,14 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       </div>
       <div class="svc-grid">
         <article class="svc-card svc-a reveal">
-          <figure><img src="https://images.unsplash.com/photo-1635274605638-d44babc08a4f?auto=format&fit=crop&w=1400&q=70" alt="A neat stack of folded shirts" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1630329273801-8f629dba0a72?auto=format&fit=crop&w=1400&q=70" alt="Colourful folded laundry held in two hands" loading="lazy"></figure>
           <div class="body">
             <h3 data-i18n="svc1.title">Eco premium laundry</h3>
             <p data-i18n="svc1.text">Plant-based detergent, careful sorting, and a neat fold. Choose a speed from 2 to 12 hours.</p>
           </div>
         </article>
         <article class="svc-card svc-b reveal">
-          <figure><img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1000&q=70" alt="Fresh white laundry in a blue basket" loading="lazy"></figure>
+          <figure><img src="https://images.unsplash.com/photo-1569715442753-2eef87d75db3?auto=format&fit=crop&w=1000&q=70" alt="Soap bubbles floating in soft light" loading="lazy"></figure>
           <div class="body">
             <h3 data-i18n="svc2.title">Detergent &amp; fabric care</h3>
             <p data-i18n="svc2.text">Selected detergents and washing methods suited to each fabric, so your clothes keep their colour and feel.</p>
@@ -392,6 +398,23 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
   </section>
 
   <!-- HOW IT WORKS -->
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery" aria-labelledby="galTitle">
+    <div class="wrap gal-head reveal">
+      <h2 id="galTitle" data-i18n="gal.title">Fresh, folded, and everywhere.</h2>
+      <p data-i18n="gal.lede">A small look at the fabrics, finishes and places we work with. Grab the grid and look around.</p>
+    </div>
+    <div class="gal-stage" id="galStage" data-photos="1567113463300-102a7eb3cb26,1604176354204-9268737828e4,1504198458649-3128b932f49e,1699797467199-6bdf301649e8,1634665810235-011d663754e7,1588610992315-5654831ceebd,1598535746036-87d13382f6a6,1604335399105-a0c585fd81a1,1610305401607-8745a10c75dd,1551761429-8232f9f5955c,1600014190031-11dccd559665,1635716991409-00154370338f,1787074614697-dadf1123b83f,1684248850355-19f3efb72f1f,1714321960831-c8753b534400,1603244873016-c0ede259d131,1682403683750-57a6803926fd,1664571024242-0a17afe28c92,1600177805311-a0dc28c39bdf,1651157630480-f77cc6a73afe,1604842937136-1648761a6256,1617347454431-f49d7ff5c3b1">
+      <canvas id="galCanvas" aria-hidden="true"></canvas>
+      <div class="gal-hud tl" id="hudX">X +000.0</div><div class="gal-hud tr" id="hudY">Y +000.0</div>
+      <div class="gal-hud bl" id="hudLat">8°40′S</div><div class="gal-hud br" id="hudLon">115°10′E</div>
+      <div class="gal-hint"><i></i><span data-i18n="gal.hint">Drag to explore</span></div>
+      <div class="gal-pill" aria-hidden="true"><div class="track"><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span><span data-i18n="gal.k1">x</span><span data-i18n="gal.k2">x</span><span data-i18n="gal.k3">x</span><span data-i18n="gal.k4">x</span><span data-i18n="gal.k5">x</span><span data-i18n="gal.k6">x</span></div></div>
+      <div class="gal-fallback"><img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1504198458649-3128b932f49e?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1699797467199-6bdf301649e8?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1634665810235-011d663754e7?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1588610992315-5654831ceebd?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1598535746036-87d13382f6a6?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1610305401607-8745a10c75dd?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"><img src="https://images.unsplash.com/photo-1551761429-8232f9f5955c?auto=format&fit=crop&w=400&q=70" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
   <section class="steps-sec sec" id="how" aria-labelledby="howTitle">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -400,19 +423,19 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       </div>
       <ol class="steps">
         <li class="step reveal">
-          <img src="https://images.unsplash.com/photo-1648394794449-5dbe63f6a8b5?auto=format&fit=crop&w=1000&q=70" alt="A rider on a scooter with a delivery box" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1607130232670-52123ba5be5c?auto=format&fit=crop&w=1000&q=70" alt="A rider on a scooter with a delivery box" loading="lazy">
           <span class="n" aria-hidden="true">1</span>
           <h3 data-i18n="how.1t">Book your pickup</h3>
           <p data-i18n="how.1p">Send your location and preferred time on WhatsApp. We confirm the schedule.</p>
         </li>
         <li class="step reveal">
-          <img src="https://images.unsplash.com/photo-1604335398980-ededcadcc37d?auto=format&fit=crop&w=1000&q=70" alt="A row of white front-load washing machines" loading="lazy">
+          <video data-src="assets/iron.mp4" poster="assets/iron-poster.jpg" aria-label="Pressing a garment on an ironing board" muted loop playsinline preload="none"></video>
           <span class="n" aria-hidden="true">2</span>
           <h3 data-i18n="how.2t">We wash with care</h3>
           <p data-i18n="how.2p">Your laundry is checked, sorted, washed, dried and folded according to your service.</p>
         </li>
         <li class="step reveal">
-          <img src="https://images.unsplash.com/photo-1574421233376-06f2ccf017f7?auto=format&fit=crop&w=1000&q=70" alt="Folded towels next to potted plants" loading="lazy">
+          <video data-src="assets/line.mp4" poster="assets/line-poster.jpg" aria-label="Clean laundry drying on a line in the breeze" muted loop playsinline preload="none"></video>
           <span class="n" aria-hidden="true">3</span>
           <h3 data-i18n="how.3t">Delivered to you</h3>
           <p data-i18n="how.3p">We coordinate the delivery time and confirm when to expect us.</p>
@@ -432,7 +455,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
       <div class="area-grid">
         <ul class="area-list reveal" id="areaList"></ul>
         <div class="area-photo reveal">
-          <img src="https://images.unsplash.com/photo-1759661323897-f48700499b33?auto=format&fit=crop&w=1200&q=70" alt="A cliffside pool overlooking ocean waves" loading="lazy">
+          <video data-src="assets/beach.mp4" poster="assets/beach-poster.jpg" aria-label="Aerial view of a turquoise Bali coastline" muted loop playsinline preload="none"></video>
           <div class="chip">
             <p data-i18n="areas.chip">Outside these areas? Message us to check availability.</p>
             <a class="btn btn-wa" data-wa="area" href="#" target="_blank" rel="noopener" data-i18n="areas.cta">Check my area</a>
@@ -446,7 +469,7 @@ footer{background:var(--mist);padding:clamp(40px,5vw,64px) 0 clamp(96px,10vw,48p
   <section class="final" aria-labelledby="finalTitle">
     <div class="wrap">
       <div class="final-card reveal">
-        <video src="assets/drum.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-src="assets/drum.mp4" poster="assets/drum-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <h2 id="finalTitle" data-i18n="final.title">Send your location. We’ll handle the rest.</h2>
         <p data-i18n="final.text">Tell us when to come by and which speed you need. We reply on WhatsApp to confirm.</p>
         <a class="btn" data-wa="order" href="#" target="_blank" rel="noopener" data-i18n="cta.wa">Order via WhatsApp</a>
@@ -507,8 +530,6 @@ const I18N = {
     "cta.order":"Order now","cta.wa":"Order via WhatsApp","cta.pricing":"See pricing","cta.waNow":"Order now via WhatsApp",
     "hero.title":"Today’s laundry, back in as little as 2 hours.",
     "hero.lede":"Scheduled pickup, careful washing, and delivery at a time we confirm with you.",
-    "band.title":"Checked, sorted, washed, dried and folded.",
-    "band.text":"Every load is handled according to the service you choose, with detergents and washing methods matched to your fabrics.",
     "pricing.title":"Pick your speed.",
     "pricing.lede":"Priced per kilo. Free pickup and delivery on every kilo package, with the schedule confirmed on WhatsApp.",
     "tier.name":"{h}-hour express","tier.hyper":"Hyper express","tier.ultra":"Ultra express","tier.exp":"Express",
@@ -531,6 +552,7 @@ const I18N = {
     "how.3t":"Delivered to you","how.3p":"We coordinate the delivery time and confirm when to expect us.",
     "areas.title":"Where we pick up.","areas.lede":"South Bali, from the beach villas to the cliff tops. Nearby areas may be covered too.",
     "areas.chip":"Outside these areas? Message us to check availability.","areas.cta":"Check my area","areas.pick":"Free pickup",
+    "gal.title":"Fresh, folded, and everywhere.","gal.lede":"A small look at the fabrics, finishes and places we work with. Grab the grid and look around.","gal.hint":"Drag to explore","gal.k1":"Wash","gal.k2":"Dry","gal.k3":"Press","gal.k4":"Fold","gal.k5":"Pick up","gal.k6":"Deliver",
     "final.title":"Send your location. We’ll handle the rest.","final.text":"Tell us when to come by and which speed you need. We reply on WhatsApp to confirm.",
     "foot.desc":"Laundry with plant-based detergent, express options, and scheduled pickup and delivery in South Bali.",
     "foot.menu":"Menu","foot.contact":"Contact","foot.wa":"WhatsApp us","foot.rights":"All rights reserved.","foot.credits":"Photos from Unsplash. Video from Pixabay.",
@@ -545,8 +567,6 @@ const I18N = {
     "cta.order":"Pesan sekarang","cta.wa":"Pesan via WhatsApp","cta.pricing":"Lihat harga","cta.waNow":"Pesan sekarang via WhatsApp",
     "hero.title":"Cucian hari ini, kembali dalam 2 jam saja.",
     "hero.lede":"Penjemputan terjadwal, pencucian teliti, dan pengantaran di jam yang kami konfirmasi bersama Anda.",
-    "band.title":"Dicek, dipilah, dicuci, dikeringkan, dilipat.",
-    "band.text":"Setiap cucian ditangani sesuai layanan pilihan Anda, dengan deterjen dan cara cuci yang cocok untuk bahannya.",
     "pricing.title":"Pilih kecepatannya.",
     "pricing.lede":"Harga per kilo. Gratis antar-jemput untuk semua paket kiloan, jadwal dikonfirmasi lewat WhatsApp.",
     "tier.name":"Ekspres {h} jam","tier.hyper":"Hyper ekspres","tier.ultra":"Ultra ekspres","tier.exp":"Ekspres",
@@ -569,6 +589,7 @@ const I18N = {
     "how.3t":"Diantar ke Anda","how.3p":"Kami atur jam pengantaran dan konfirmasi perkiraan tibanya.",
     "areas.title":"Area penjemputan.","areas.lede":"Bali Selatan, dari vila tepi pantai sampai atas tebing. Area sekitar mungkin juga terjangkau.",
     "areas.chip":"Di luar area ini? Hubungi kami untuk cek ketersediaan.","areas.cta":"Cek area saya","areas.pick":"Gratis jemput",
+    "gal.title":"Segar, rapi, di mana-mana.","gal.lede":"Sekilas bahan, hasil akhir, dan tempat yang kami layani. Geser kisinya dan lihat-lihat.","gal.hint":"Geser untuk menjelajah","gal.k1":"Cuci","gal.k2":"Kering","gal.k3":"Setrika","gal.k4":"Lipat","gal.k5":"Jemput","gal.k6":"Antar",
     "final.title":"Kirim lokasi Anda. Sisanya kami urus.","final.text":"Beri tahu kapan kami datang dan kecepatan yang Anda pilih. Kami balas di WhatsApp untuk konfirmasi.",
     "foot.desc":"Laundry dengan deterjen nabati, pilihan ekspres, serta antar-jemput terjadwal di Bali Selatan.",
     "foot.menu":"Menu","foot.contact":"Kontak","foot.wa":"Chat WhatsApp","foot.rights":"Hak cipta dilindungi.","foot.credits":"Foto dari Unsplash. Video dari Pixabay.",
@@ -658,9 +679,6 @@ document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click
 
 /* ===== Scroll-driven effects ===== */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const band = document.getElementById("band");
-const bandMedia = band.querySelector(".band-media");
-const bandCopy = band.querySelector(".band-copy");
 const waBar = document.getElementById("waBar");
 const clamp01 = v => Math.min(1, Math.max(0, v));
 window.__scrollY = 0;
@@ -668,46 +686,29 @@ function onScroll(y){
   window.__scrollY = y;
   nav.classList.toggle("scrolled", y > 30);
   waBar.classList.toggle("show", y > innerHeight * .8);
-  if (reduce) { bandMedia.style.clipPath = "none"; bandCopy.style.setProperty("--co", 1); return; }
-  const r = band.getBoundingClientRect();
-  const p = clamp01(-r.top / (r.height - innerHeight));
-  const e = 1 - Math.pow(1 - clamp01(p * 2.8), 3);
-  bandMedia.style.setProperty("--ci", (14 * (1 - e)) + "%");
-  bandMedia.style.setProperty("--cx", ((innerWidth < 700 ? 6 : 22) * (1 - e)) + "%");
-  bandMedia.style.setProperty("--cr", (44 * (1 - e)) + "px");
-  bandMedia.style.setProperty("--vs", 1.08 - .08 * e);
-  bandCopy.style.setProperty("--co", clamp01((p - .22) * 4));
 }
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* Pause off-screen videos to save battery */
-const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.play().catch(()=>{}); } else { v.pause(); } }), {threshold:.01});
-document.querySelectorAll("video").forEach(v => vio.observe(v));
+/* Lazy-load + pause off-screen videos */
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (v.dataset.src && !v.getAttribute("src")) v.src = v.dataset.src; if (!reduce) v.play().catch(()=>{}); }
+  else { v.pause(); }
+}), {threshold:.01, rootMargin:"120px 0px"});
+document.querySelectorAll("video[data-src]").forEach(v => vio.observe(v));
 
-/* Smooth scrolling (Lenis) with graceful fallback */
-function startNativeScroll(){ addEventListener("scroll", () => onScroll(scrollY), {passive:true}); onScroll(scrollY); }
-if (!reduce) {
-  const s = document.createElement("script");
-  s.src = "https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js";
-  s.onload = () => {
-    try {
-      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-      lenis.on("scroll", e => onScroll(e.scroll));
-      const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", ev => {
-        const id = a.getAttribute("href"); if (id.length < 2) return;
-        const el = document.querySelector(id); if (!el) return;
-        ev.preventDefault(); lenis.scrollTo(el, { offset: id === "#top" ? 0 : -70 });
-      }));
-      onScroll(scrollY);
-    } catch(e) { startNativeScroll(); }
-  };
-  s.onerror = startNativeScroll;
-  document.head.appendChild(s);
-} else { startNativeScroll(); }
+/* Native scrolling */
+addEventListener("scroll", () => onScroll(scrollY), {passive:true}); onScroll(scrollY);
+
+/* Magnetic buttons (desktop pointers only) */
+if (!reduce && matchMedia("(hover:hover)").matches) {
+  document.querySelectorAll(".hero .btn,.final-card .btn,.steps-cta .btn").forEach(btn => {
+    btn.addEventListener("pointermove", e => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`; });
+    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+  });
+}
 </script>
 
 <!-- 3D soap bubbles (Three.js). Falls back to CSS bubbles if WebGL or the CDN is unavailable. -->
@@ -821,5 +822,151 @@ try {
   cssFallback();
 }
 </script>
+<!-- Draggable curved photo grid (Three.js). Falls back to a scroll strip if WebGL fails. -->
+<script type="module">
+const stage = document.getElementById("galStage");
+const canvas = document.getElementById("galCanvas");
+const reduceG = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
+  camera.position.set(0, 0, 11);
+
+  const CW = 2.0, CH = 2.6, GAP = .35, COLS = 7, ROWS = 4;
+  const PX = (CW + GAP) * COLS, PY = (CH + GAP) * ROWS;
+  const EMPTY = new Set([2, 8, 11, 14, 19, 23, 26]);
+  const ids = stage.dataset.photos.split(",");
+  const geo = new THREE.PlaneGeometry(CW, CH, 20, 26);
+
+  const vert = `
+    uniform float uCurve; varying vec2 vUv; varying float vDepth;
+    void main(){
+      vUv = uv;
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      float r2 = wp.x*wp.x*.55 + wp.y*wp.y*1.1;
+      wp.z -= r2 * uCurve;
+      vDepth = r2;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }`;
+  const frag = `
+    precision highp float;
+    uniform sampler2D uTex; uniform float uAsp, uEmpty, uFade, uCardAsp; uniform vec3 uTint;
+    varying vec2 vUv; varying float vDepth;
+    float sdBox(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+    void main(){
+      vec2 p = (vUv - .5) * vec2(${CW.toFixed(2)}, ${CH.toFixed(2)});
+      float d = sdBox(p, vec2(${(CW/2).toFixed(3)}, ${(CH/2).toFixed(3)}), .16);
+      float edge = 1.0 - smoothstep(-.006, .008, d);
+      vec3 mist = vec3(.867, .922, .91);
+      vec4 col;
+      if (uEmpty > .5) {
+        float ring = smoothstep(-.05, -.035, d) * edge;
+        col = vec4(vec3(.043, .227, .247), ring * .22 + edge * .05);
+      } else {
+        vec2 uv = vUv - .5;
+        if (uAsp > uCardAsp) uv.x *= uCardAsp / uAsp; else uv.y *= uAsp / uCardAsp;
+        uv += .5;
+        vec3 c = texture2D(uTex, uv).rgb;
+        c = mix(uTint, c, uFade);
+        c = mix(c, mist, clamp(vDepth * .018, 0.0, .55));
+        c *= 1.03;
+        col = vec4(c, edge);
+      }
+      gl_FragColor = vec4(col.rgb * col.a, col.a);
+    }`;
+
+  const loader = new THREE.TextureLoader(); loader.setCrossOrigin("anonymous");
+  const tiles = [];
+  let pi = 0;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const idx = r * COLS + c, empty = EMPTY.has(idx);
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: vert, fragmentShader: frag, transparent: true,
+      uniforms: { uCurve:{value:.016}, uTex:{value:null}, uAsp:{value:1}, uEmpty:{value:empty?1:0}, uFade:{value:0}, uCardAsp:{value:CW/CH}, uTint:{value:new THREE.Color(.82,.9,.88)} }
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    // stagger every other column vertically for a looser, less rigid feel
+    const bx = (c - COLS/2 + .5) * (CW + GAP);
+    const by = (r - ROWS/2 + .5) * (CH + GAP) + (c % 2 ? .45 : -.45);
+    mesh.userData = { bx, by, mat };
+    scene.add(mesh); tiles.push(mesh);
+    if (!empty) {
+      const id = ids[pi++ % ids.length];
+      loader.load(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=520&q=65`, tex => {
+        tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+        mat.uniforms.uTex.value = tex;
+        mat.uniforms.uAsp.value = tex.image.width / tex.image.height;
+        mesh.userData.t0 = performance.now();
+      }, undefined, () => {});
+    }
+  }
+
+  let w = 1, h = 1, unit = .01;
+  function resize(){
+    w = stage.clientWidth; h = stage.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    // keep ~2.2 columns visible on phones, ~5 on desktop
+    camera.fov = w < 700 ? 52 : 38;
+    camera.updateProjectionMatrix();
+    unit = (2 * camera.position.z * Math.tan(camera.fov * Math.PI / 360)) / h;
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  let offX = 0, offY = 0, vx = 0, vy = 0, dragging = false, lx = 0, ly = 0, moved = 0, touch = false;
+  stage.addEventListener("pointerdown", e => { dragging = true; touch = e.pointerType === "touch"; lx = e.clientX; ly = e.clientY; moved = 0; stage.classList.add("drag"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lx, dy = touch ? 0 : e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    offX += dx * unit * 1.25; offY -= dy * unit * 1.25;
+    vx = dx * unit * 1.25; vy = -dy * unit * 1.25;
+    if (moved > 8) stage.classList.add("moved");
+  });
+  const end = () => { dragging = false; stage.classList.remove("drag"); };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  stage.addEventListener("keydown", () => {});
+
+  const hx = document.getElementById("hudX"), hy = document.getElementById("hudY"), hla = document.getElementById("hudLat"), hlo = document.getElementById("hudLon");
+  const fmt = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1).padStart(5, "0");
+  function dms(v, pos, neg){ const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60); return `${d}°${String(m).padStart(2,"0")}′${v < 0 ? neg : pos}`; }
+  let hudT = 0;
+  const wrap = (v, P) => ((v + P/2) % P + P) % P - P/2;
+
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {rootMargin:"80px"}).observe(stage);
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(48, now - last) / 16.67; last = now;
+    if (!dragging) {
+      offX += vx * dt; offY += vy * dt;
+      vx *= Math.pow(.94, dt); vy *= Math.pow(.94, dt);
+      if (!reduceG && Math.abs(vx) < .004 && !stage.classList.contains("moved")) offX -= .006 * dt;
+    }
+    for (const m of tiles) {
+      const u = m.userData;
+      m.position.set(wrap(u.bx + offX, PX), wrap(u.by + offY, PY), 0);
+      m.rotation.y = Math.max(-.5, Math.min(.5, vx * -1.6));
+      m.rotation.x = Math.max(-.4, Math.min(.4, vy * 1.2));
+      if (u.t0) u.mat.uniforms.uFade.value = Math.min(1, (now - u.t0) / 700);
+    }
+    if (now - hudT > 60) {
+      hudT = now;
+      hx.textContent = "X " + fmt(offX * 10); hy.textContent = "Y " + fmt(offY * 10);
+      hla.textContent = dms(-8.667 + offY * .004, "N", "S"); hlo.textContent = dms(115.17 + offX * .004, "E", "W");
+    }
+    renderer.render(scene, camera);
+  }
+  renderer.setAnimationLoop(now => { if (visible) frame(now); });
+  if (reduceG) { stage.classList.add("moved"); }
+} catch (err) {
+  stage.classList.add("nogl");
+}
+</script>
+
 </body>
 </html>
