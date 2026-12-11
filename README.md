@@ -41,5 +41,6 @@ Setiap kali index.html diganti, versi lama disimpan sebagai file di folder yang 
 - `index-rev9.html`: revisi 9 (optimasi performa; di HP galeri hanya bisa digeser horizontal)
 - `index-rev10.html`: revisi 10 (galeri vertikal di HP; foto galeri masih resolusi rendah)
 - `index-rev11.html`: revisi 11 (foto galeri 640px tanpa antialias; terlihat pecah/bergerigi)
-- `index.html`: revisi 12 (terkini: galeri kembali resolusi standar 520px, antialias aktif, ketajaman maks 1,5x desktop / 1,25x HP)
+- `index-rev12.html`: revisi 12 (galeri resolusi standar 520px, antialias aktif; nama paket 6 jam masih "Select")
+- `index.html`: revisi 13 (terkini: ruang kosong atas judul harga dikurangi, "hour" di bawah angka, chip Fastest bergeser kiri + kilau, "Standard 6-hour care", ketajaman galeri 1,75x desktop / 1,25x HP)
 Untuk undo: salin isi `index-revN.html` ke `index.html` (atau minta Claude melakukannya). Aset video/foto lama tetap ada.

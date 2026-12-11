@@ -126,11 +126,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:700px){.kamboja.k2{display:none}.kamboja.k1{opacity:.55;top:90px}}
 
 /* ---------- Tier animations ---------- */
-.tier .tag{position:relative;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(105deg,var(--sun) 38%,#FFF4C8 50%,var(--sun) 62%) 100% 0/260% 100%;animation:shine 3.4s ease-in-out infinite}
+.tier .tag{position:relative;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(105deg,var(--sun) 34%,#FFFFFF 50%,var(--sun) 66%) 100% 0/260% 100%;animation:shine 2.4s ease-in-out infinite,tagGlow 2.4s ease-in-out infinite}
 .tier .tag svg{width:11px;height:11px;flex:none}
-@keyframes shine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes shine{0%,40%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes tagGlow{0%,40%,100%{box-shadow:0 0 0 0 rgba(255,205,70,0)}70%{box-shadow:0 0 14px 4px rgba(255,205,70,.75)}}
 .tier .tag::before{content:"";position:absolute;right:100%;top:50%;width:0;height:100%;transform:translateY(-50%);margin-right:2px;opacity:0;background:repeating-linear-gradient(180deg,rgba(11,58,63,.55) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
-.tier .tag.zoom{animation:tagZoom .95s cubic-bezier(.2,.9,.25,1.15) both,shine 3.4s ease-in-out .95s infinite}
+.tier .tag.zoom{animation:tagZoom .95s cubic-bezier(.2,.9,.25,1.15) both,shine 2.4s ease-in-out .95s infinite,tagGlow 2.4s ease-in-out .95s infinite}
 .tier .tag.zoom::before{animation:streaks .95s ease-out both}
 .tier .tag.zoom svg{animation:bolt .5s ease-in-out .35s 2}
 @keyframes tagZoom{0%{transform:translateX(-120px) skewX(-28deg) scaleX(1.7);opacity:0}45%{opacity:1}62%{transform:translateX(9px) skewX(-10deg) scaleX(1)}80%{transform:translateX(-3px) skewX(3deg)}100%{transform:none}}
@@ -156,6 +157,7 @@ section{position:relative}
 .sec-head p{color:var(--lagoon-2);max-width:44ch;font-size:18px}
 
 /* ---------- Pricing ---------- */
+.pricing.sec{padding-top:clamp(36px,5vw,72px)}
 .pricing{background:var(--foam);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:-1px}
 .price-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);align-items:start}
 .tiers{list-style:none}
@@ -166,12 +168,13 @@ section{position:relative}
 .tier button{width:100%;display:grid;grid-template-columns:clamp(104px,12vw,170px) 1fr auto;align-items:center;gap:clamp(12px,2vw,28px);padding:clamp(18px,2.2vw,28px) 8px;text-align:left;transition:background .35s,padding .35s var(--ease);border-radius:18px}
 .tier button:hover{background:var(--mist)}
 .tier .hrs{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,78px);line-height:1;letter-spacing:.01em;font-variation-settings:"wdth" 92;font-variant-numeric:lining-nums;white-space:nowrap;transition:font-variation-settings .6s var(--ease)}
-.tier .hrs small{font-size:.3em;font-weight:600;letter-spacing:.02em;margin-left:.22em}
+.tier .hrs{display:flex;flex-direction:column;align-items:flex-start;gap:.06em}
+.tier .hrs small{display:block;font-size:.27em;font-weight:600;letter-spacing:.04em;margin-left:.1em;line-height:1}
 .tier .name{font-weight:700;font-size:19px;display:block}
 .tier .meta{color:var(--lagoon-2);font-size:15px}
 .tier .rate{font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,28px);font-variation-settings:"wdth" 100;text-align:right;white-space:nowrap}
 .tier .rate small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--lagoon-2)}
-.tier .tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--sun);font-size:12px;font-weight:700;vertical-align:2px}
+.tier .tag{display:inline-block;margin-left:-6px;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--sun);font-size:12px;font-weight:700;vertical-align:2px}
 .tier[aria-current="true"] button{background:var(--mist)}
 .tier[aria-current="true"] .hrs{font-variation-settings:"wdth" 100}
 .calc{position:sticky;top:96px;background:var(--lagoon);color:var(--foam);border-radius:32px;padding:clamp(24px,3vw,40px);overflow:hidden;isolation:isolate}
@@ -576,7 +579,7 @@ const I18N = {
     "hero.lede":"Scheduled pickup, premium care for every garment, and delivery at a time we confirm with you.",
     "pricing.title":"Choose your premium care.",
     "pricing.lede":"Priced per kilo. Free pickup and delivery on every kilo package, with the schedule confirmed on WhatsApp.",
-    "tier.name":"{h}-hour express","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Select",
+    "tier.name":"{h}-hour express","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Standard",
     "tier.meta":"Premium handling, ready within {h} hours. Minimum {m} kg.","tier.per":"per kg","tier.fastest":"Fastest",
     "calc.title":"Estimate your order","calc.total":"Estimated total",
     "calc.min":"Charged at the {m} kg minimum.","calc.ok":"{k} kg × {r} per kg",
@@ -595,7 +598,7 @@ const I18N = {
     "how.3t":"Delivered to you","how.3p":"We coordinate the delivery time and confirm when to expect us.",
     "areas.title":"Where we pick up.","areas.lede":"South Bali, from the beach villas to the cliff tops. Nearby areas may be covered too.",
     "areas.chip":"Outside these areas? Message us to check availability.","areas.cta":"Check my area","areas.pick":"Free pickup",
-    "gal.title":"Fresh linen, Bali light.","gal.lede":"Fabrics, finishes and the island we call home. Grab the grid and look around.","hero.greet":"Om Swastiastu. Welcome to Bali.","tier.sel":"Select","tier.cls":"Classic","gal.hint":"Drag to explore","gal.k1":"Wash","gal.k2":"Dry","gal.k3":"Press","gal.k4":"Fold","gal.k5":"Pick up","gal.k6":"Deliver",
+    "gal.title":"Fresh linen, Bali light.","gal.lede":"Fabrics, finishes and the island we call home. Grab the grid and look around.","hero.greet":"Om Swastiastu. Welcome to Bali.","tier.sel":"Standard","tier.cls":"Classic","gal.hint":"Drag to explore","gal.k1":"Wash","gal.k2":"Dry","gal.k3":"Press","gal.k4":"Fold","gal.k5":"Pick up","gal.k6":"Deliver",
     "final.title":"Send your location. We’ll handle the rest.","final.text":"Tell us when to come by and which speed you need. We reply on WhatsApp to confirm.",
     "foot.desc":"Premium laundry care with plant-based detergent, and scheduled pickup and delivery in South Bali.",
     "foot.menu":"Menu","foot.contact":"Contact","foot.wa":"WhatsApp us","foot.rights":"All rights reserved.","foot.credits":"Photos from Unsplash. Video from Pixabay.",
@@ -612,7 +615,7 @@ const I18N = {
     "hero.lede":"Penjemputan terjadwal, perawatan premium untuk setiap pakaian, dan pengantaran di jam yang kami konfirmasi bersama Anda.",
     "pricing.title":"Pilih perawatan premium Anda.",
     "pricing.lede":"Harga per kilo. Gratis antar-jemput untuk semua paket kiloan, jadwal dikonfirmasi lewat WhatsApp.",
-    "tier.name":"Ekspres {h} jam","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Pilihan",
+    "tier.name":"Ekspres {h} jam","tier.hyper":"Signature","tier.ultra":"Premium","tier.exp":"Standar",
     "tier.meta":"Perawatan premium, selesai dalam {h} jam. Minimal {m} kg.","tier.per":"per kg","tier.fastest":"Tercepat",
     "calc.title":"Hitung perkiraan biaya","calc.total":"Perkiraan total",
     "calc.min":"Dihitung minimal {m} kg.","calc.ok":"{k} kg × {r} per kg",
@@ -631,7 +634,7 @@ const I18N = {
     "how.3t":"Diantar ke Anda","how.3p":"Kami atur jam pengantaran dan konfirmasi perkiraan tibanya.",
     "areas.title":"Area penjemputan.","areas.lede":"Bali Selatan, dari vila tepi pantai sampai atas tebing. Area sekitar mungkin juga terjangkau.",
     "areas.chip":"Di luar area ini? Hubungi kami untuk cek ketersediaan.","areas.cta":"Cek area saya","areas.pick":"Gratis jemput",
-    "gal.title":"Linen segar, cahaya Bali.","gal.lede":"Bahan, hasil akhir, dan pulau yang kami sebut rumah. Geser kisinya dan lihat-lihat.","hero.greet":"Om Swastiastu. Selamat datang di Bali.","tier.sel":"Pilihan","tier.cls":"Klasik","gal.hint":"Geser untuk menjelajah","gal.k1":"Cuci","gal.k2":"Kering","gal.k3":"Setrika","gal.k4":"Lipat","gal.k5":"Jemput","gal.k6":"Antar",
+    "gal.title":"Linen segar, cahaya Bali.","gal.lede":"Bahan, hasil akhir, dan pulau yang kami sebut rumah. Geser kisinya dan lihat-lihat.","hero.greet":"Om Swastiastu. Selamat datang di Bali.","tier.sel":"Standar","tier.cls":"Klasik","gal.hint":"Geser untuk menjelajah","gal.k1":"Cuci","gal.k2":"Kering","gal.k3":"Setrika","gal.k4":"Lipat","gal.k5":"Jemput","gal.k6":"Antar",
     "final.title":"Kirim lokasi Anda. Sisanya kami urus.","final.text":"Beri tahu kapan kami datang dan kecepatan yang Anda pilih. Kami balas di WhatsApp untuk konfirmasi.",
     "foot.desc":"Perawatan laundry premium dengan deterjen nabati, serta antar-jemput terjadwal di Bali Selatan.",
     "foot.menu":"Menu","foot.contact":"Kontak","foot.wa":"Chat WhatsApp","foot.rights":"Hak cipta dilindungi.","foot.credits":"Foto dari Unsplash. Video dari Pixabay.",
@@ -668,7 +671,7 @@ function renderTiers(anim){
     li.setAttribute("aria-current", tr === state.tier ? "true" : "false");
     if (anim && tr === state.tier) li.classList.add("pick");
     li.innerHTML = `<button type="button">
-      <span class="hrs">${tr.hrs}<small>${lang === "id" ? "jam" : "h"}</small></span>
+      <span class="hrs">${tr.hrs}<small>${lang === "id" ? "jam" : "hour"}</small></span>
       <span><span class="name">${tierName(tr)}${tr.fastest ? `<span class="tag${anim && tr === state.tier ? " zoom" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#0B3A3F"/></svg>${t("tier.fastest")}</span>` : ""}</span>
       <span class="meta">${t("tier.meta",{h:tr.hrs,m:kgMin(tr.min)})}</span></span>
       <span class="rate">${rp(tr.rate)}<small>${t("tier.per")}</small></span></button>`;
@@ -959,7 +962,7 @@ try {
   let w = 1, h = 1, unit = .01;
   function resize(){
     w = stage.clientWidth; h = stage.clientHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep ~2.2 columns visible on phones, ~5 on desktop
