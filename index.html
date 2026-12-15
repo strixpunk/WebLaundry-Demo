@@ -647,13 +647,45 @@ const I18N = {
 };
 
 let lang = "en";
+/* ===== Tracking kampanye iklan (KERANGKA, belum aktif) =====
+   enabled:false = tidak ada yang berubah. Bila diaktifkan nanti:
+   1) link iklan memakai ?src=c1 atau ?src=c2 (kode huruf kecil),
+   2) kode disimpan selama tab terbuka (sessionStorage),
+   3) emoji kampanye ditempel di ujung pesan WhatsApp supaya admin/CS bisa mencatatnya di aplikasi POS (menu Chat masuk),
+   4) onWaClick dipanggil saat tombol WhatsApp diklik (tempat menyambungkan konversi iklan).
+   Kode dan emoji di sini HARUS sama dengan daftar di aplikasi POS (menu Kampanye iklan). */
+const TRACKING = {
+  enabled: false,
+  param: "src",
+  campaigns: { c1: {emoji: "\u{1F537}"}, c2: {emoji: "\u{1F536}"} },
+  onWaClick: null   // contoh nanti: code => { /* kirim konversi Google Ads */ }
+};
+const trk = { code: "" };
+(function(){
+  if (!TRACKING.enabled) return;
+  try {
+    const q = (new URLSearchParams(location.search).get(TRACKING.param) || "").toLowerCase();
+    if (q && TRACKING.campaigns[q]) sessionStorage.setItem("wl-src", q);
+    const k = sessionStorage.getItem("wl-src") || "";
+    if (TRACKING.campaigns[k]) trk.code = k;
+  } catch(e){}
+})();
+
 try { const s = localStorage.getItem("wl-lang"); if (s === "id" || s === "en") lang = s; else if ((navigator.language||"").toLowerCase().startsWith("id")) lang = "id"; } catch(e){}
 
 const t = (k, v={}) => (I18N[lang][k] || I18N.en[k] || k).replace(/\{(\w)\}/g, (_, x) => v[x] ?? "");
 const rp = n => "Rp " + Math.round(n).toLocaleString("id-ID");
 const kgFmt = n => n.toLocaleString(lang === "id" ? "id-ID" : "en-US", {minimumFractionDigits:1, maximumFractionDigits:1});
 const kgMin = n => n.toLocaleString(lang === "id" ? "id-ID" : "en-US", {maximumFractionDigits:1});
-const waLink = msg => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
+const waLink = msg => {
+  const c = TRACKING.enabled && trk.code ? TRACKING.campaigns[trk.code] : null;
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(c ? msg + " " + c.emoji : msg)}`;
+};
+document.addEventListener("click", e => {
+  if (!TRACKING.enabled || typeof TRACKING.onWaClick !== "function") return;
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+  if (a) { try { TRACKING.onWaClick(trk.code || ""); } catch(_){} }
+});
 
 const state = { tier: SITE.tiers[0], kg: 4 };
 
